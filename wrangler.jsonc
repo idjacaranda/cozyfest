@@ -1,0 +1,8 @@
+{
+  // Situs statis: tidak ada Worker script, Cloudflare hanya menyajikan isi folder public/
+  "name": "cozykos-creative-fest",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./public"
+  }
+}
