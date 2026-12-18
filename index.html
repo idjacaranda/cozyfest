@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CozyKos Creative Fest 2027</title>
-<meta name="description" content="Kompetisi video vertikal CozyKos Creative Fest 2027. Total hadiah Rp38.000.000, pendaftaran gratis mulai 1 Januari 2027.">
+<meta name="description" content="Kompetisi video vertikal CozyKos Creative Fest 2027. Total hadiah Rp18.000.000, pendaftaran gratis mulai 1 Januari 2027.">
 <meta property="og:title" content="CozyKos Creative Fest 2027">
 <meta property="og:description" content="It's Your Time to Shine! Kompetisi video vertikal dari CozyKos.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Bodoni+Moda:ital,wght@0,800;1,400&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE: tenang dan percaya diri. Sedikit elemen, jarak lega, satu aksi jelas di tiap layar.
    IDEA: layar kamera yang sedang standby: sudut bingkai viewfinder, REC, dan timecode hitung mundur.
@@ -26,6 +26,7 @@
 --disp:"Archivo",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:96px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--disp);overflow-x:clip}
 a{color:inherit}
 h1,h2,h3,h4{margin:0;line-height:1.08;text-wrap:balance;font-family:var(--disp)}
@@ -50,8 +51,8 @@ p{margin:0}
 @media (prefers-reduced-motion:reduce){.view{animation:none}.rec i{animation:none!important}}
 
 /* ===== 1. Depan ===== */
-.cover{min-height:100svh;background:var(--sky);position:relative;display:grid;place-items:center;padding:64px 24px;text-align:center;overflow:hidden}
-.cover::before{content:"";position:absolute;inset:0;background:radial-gradient(55% 45% at 50% 38%,light-dark(rgba(255,255,255,.7),rgba(120,160,230,.18)),transparent 70%),radial-gradient(45% 35% at 50% 105%,light-dark(rgba(214,164,60,.35),rgba(230,186,88,.14)),transparent 70%);pointer-events:none}
+.cover{min-height:100svh;background:var(--sky);position:relative;display:grid;place-items:center;padding:clamp(52px,6.5vh,72px) 24px;text-align:center;overflow:hidden}
+.cover::before{content:"";position:absolute;inset:0;background:radial-gradient(55% 45% at 50% 38%,light-dark(rgba(255,255,255,.7),rgba(120,160,230,.18)),transparent 70%),radial-gradient(45% 35% at 50% 105%,light-dark(rgba(246,197,78,.22),rgba(230,186,88,.14)),transparent 70%);pointer-events:none}
 .frame{position:absolute;inset:clamp(14px,2.5vw,28px);pointer-events:none}
 .frame i{position:absolute;width:clamp(26px,4vw,46px);height:clamp(26px,4vw,46px);border:2.5px solid var(--ink);opacity:.8}
 .frame .c1{top:0;left:0;border-right:0;border-bottom:0}.frame .c2{top:0;right:0;border-left:0;border-bottom:0}
@@ -61,19 +62,29 @@ p{margin:0}
 .rec i{width:10px;height:10px;border-radius:50%;background:#e5383b;display:inline-block;animation:blink 1.2s steps(2,start) infinite}
 @keyframes blink{to{visibility:hidden}}
 .cv{position:relative;display:flex;flex-direction:column;align-items:center;max-width:900px}
-.brand{font-weight:800;font-stretch:115%;font-size:clamp(20px,2.6vw,28px)}
-.title{font-size:clamp(46px,min(8.4vw,13vh),112px);font-weight:900;font-stretch:125%;letter-spacing:-.03em;line-height:.92;margin-top:6px}
+.cover{--serif:"Bodoni Moda","Bodoni 72",Didot,Georgia,serif}
+.abs{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;-webkit-mask-image:radial-gradient(ellipse 58% 62% at 50% 50%,transparent 35%,#000 85%);mask-image:radial-gradient(ellipse 58% 62% at 50% 50%,transparent 35%,#000 85%)}
+.abs .waves{fill:none;stroke:var(--ink);stroke-width:1.1;opacity:.13}
+.abs .rings{fill:none;stroke:var(--ink);stroke-width:1.2;opacity:.16;stroke-dasharray:2 7}
+.abs .rings circle:first-child,.abs .rings circle:nth-child(5){stroke-dasharray:none;stroke:var(--gold);opacity:1;stroke-width:1.6}
+.abs .ticks{stroke:var(--ink);stroke-width:1.5;opacity:.25}
+.brand{font-weight:800;font-stretch:115%;font-size:clamp(18px,2.2vw,24px);display:flex;align-items:center;gap:12px}
+.brand::before,.brand::after{content:"";width:clamp(24px,4vw,48px);height:1.5px;background:var(--gold)}
+.title{font-family:var(--serif);font-weight:800;font-size:clamp(46px,min(11vw,12.5vh),140px);letter-spacing:-.025em;line-height:.92;margin-top:10px}
 .title span{display:block}
-.tag{font-size:clamp(20px,2.4vw,28px);font-weight:600;margin-top:18px}
-.prize{margin-top:clamp(24px,3.4vh,40px)}
+.tag{font-family:var(--serif);font-style:italic;font-size:clamp(24px,min(2.9vw,4.2vh),36px);margin-top:12px;color:light-dark(#1f3657,#d4e2f5)}
+.prize{margin-top:clamp(18px,3vh,34px)}
 .prize small{display:block;font-size:15px;font-weight:600;color:light-dark(#2a4366,#c6d6ee)}
-.prize b{display:block;font-size:clamp(30px,4.4vw,48px);font-weight:850;font-stretch:115%;line-height:1.1;margin-top:2px}
-.clock{margin-top:clamp(22px,3.2vh,36px);padding:16px 26px 14px;border-radius:16px;background:light-dark(rgba(255,255,255,.55),rgba(11,22,40,.45));border:1.5px solid light-dark(rgba(16,35,63,.15),rgba(233,241,252,.15))}
+.prize b{display:inline-block;font-size:clamp(30px,min(4.4vw,5.6vh),48px);font-weight:850;font-stretch:115%;line-height:1.1;margin-top:8px;padding:10px 26px 12px;border-radius:16px;background:#10233f;color:#f6c54e;box-shadow:0 0 0 1.5px #f6c54e inset,0 14px 30px -14px rgba(16,35,63,.6)}
+.clock{margin-top:clamp(16px,2.6vh,30px);padding:14px 26px 12px;border-radius:16px;background:light-dark(rgba(255,255,255,.55),rgba(11,22,40,.45));border:1.5px solid light-dark(rgba(16,35,63,.15),rgba(233,241,252,.15))}
 .clock .lbl{font-size:15px;font-weight:700}
-.tc{font:700 clamp(32px,5vw,52px)/1.1 var(--mono);font-variant-numeric:tabular-nums;letter-spacing:-.02em;margin-top:6px;white-space:nowrap}
+.tc{font:700 clamp(32px,min(5vw,5.8vh),52px)/1.1 var(--mono);font-variant-numeric:tabular-nums;letter-spacing:-.02em;margin-top:6px;white-space:nowrap}
 .units{display:grid;grid-template-columns:repeat(4,1fr);font-size:12px;color:var(--soft);margin-top:2px}
 .clock .when{font-size:14px;margin-top:8px;color:light-dark(#2a4366,#c6d6ee)}
-.cover .btn.pri{margin-top:clamp(22px,3.2vh,36px);min-height:58px;padding:0 40px;font-size:18px}
+.cta-stack{margin-top:clamp(16px,2.4vh,30px);display:flex;flex-direction:column;align-items:center;gap:8px}
+.cover .btn.pri{min-height:56px;padding:0 40px;font-size:18px}
+.btn.sec{background:light-dark(rgba(255,255,255,.55),rgba(11,22,40,.45));border-width:1.5px;min-height:46px;padding:0 26px;font-size:15.5px}
+.btn.sec:hover{background:light-dark(#ffffff,#12233f)}
 
 /* ===== header tampilan dalam ===== */
 .bar{position:sticky;top:0;z-index:20;background:light-dark(rgba(255,255,255,.94),rgba(11,22,40,.94));backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
@@ -88,9 +99,9 @@ p{margin:0}
 .hub-top h1{font-size:clamp(36px,5.6vw,64px);font-weight:900;font-stretch:122%;letter-spacing:-.02em}
 .hub-top .sum{font-size:clamp(18px,2vw,22px);margin-top:14px}
 .hub-top .sum b{font-weight:850}
-.cats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:clamp(-28px,-3vw,-20px)}
+.cats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;max-width:980px;margin-inline:auto;margin-top:clamp(-28px,-3vw,-20px)}
 .cat{background:var(--card);border:1.5px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 14px 30px -22px rgba(16,35,63,.45)}
-.cat-h{padding:22px 22px 18px;background:var(--kf);border-bottom:1.5px solid var(--line)}
+.cat-h{padding:24px 24px 20px;background:var(--kf);border-bottom:1.5px solid var(--line)}
 .cat-h small{font:700 12.5px var(--mono);color:var(--k)}
 .cat-h h3{font-size:clamp(24px,2.4vw,28px);font-weight:850;font-stretch:115%;margin-top:4px;color:var(--k)}
 .cat-h .amt{font-size:15px;margin-top:10px}
@@ -217,6 +228,20 @@ input:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-o
 .next li{margin:6px 0}
 .acts{display:flex;flex-wrap:wrap;gap:12px}
 
+/* kode entri */
+.codebox{margin:18px 0 6px;border:2px dashed var(--gold);border-radius:18px;padding:18px 20px 20px;text-align:center;background:light-dark(#fffaf0,#1d1a10)}
+.codebox small{display:block;font-size:14px;font-weight:700;color:var(--goldtx)}
+.code{font:800 clamp(60px,15vw,112px)/1 var(--mono);letter-spacing:.06em;margin:8px 0 6px;color:var(--ink);overflow-wrap:anywhere}
+.code-note{font-size:15.5px;font-weight:600;max-width:46ch;margin:0 auto}
+
+/* final submission */
+.fin-top{background:var(--sky);padding:clamp(28px,4vw,48px) max(5vw,18px) clamp(36px,5vw,56px)}
+.fin-top h1{font-family:"Bodoni Moda","Bodoni 72",Didot,Georgia,serif;font-weight:800;font-size:clamp(40px,6vw,68px);letter-spacing:-.02em;margin-top:14px}
+.fin-top .lead{font-size:clamp(17px,1.8vw,19px);max-width:56ch;margin-top:12px}
+.fin-top .due{display:inline-block;margin-top:16px;font-size:14.5px;font-weight:700;background:var(--card);border:1.5px solid var(--line);border-radius:999px;padding:8px 14px}
+input[type=url]{font:16px var(--disp);color:var(--ink);background:var(--card);border:1.5px solid light-dark(#9fb3cf,#3a5682);border-radius:10px;min-height:48px;padding:0 14px;width:100%}
+#fCode{font-family:var(--mono);font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+
 /* footer */
 footer{background:var(--ink);color:var(--bg);padding:44px max(5vw,18px) 36px}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:24px}
@@ -238,6 +263,7 @@ footer p{font-size:14.5px;opacity:.85;margin-top:6px;max-width:52ch}
 <!-- ============ 1. TAMPILAN DEPAN ============ -->
 <main class="view" id="v-home">
   <section class="cover">
+    <svg class="abs" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g class="waves"><path d="M-80 72.5 L-36 81.7 L8 91.9 L52 101.8 L96 110.3 L140 116.5 L184 119.7 L228 120.1 L272 117.9 L316 114.1 L360 109.7 L404 105.6 L448 102.5 L492 101.0 L536 100.8 L580 101.6 L624 102.6 L668 102.7 L712 101.4 L756 97.9 L800 92.2 L844 84.6 L888 76.0 L932 67.3 L976 59.8 L1020 54.6 L1064 52.4 L1108 53.5 L1152 57.7 L1196 64.3 L1240 72.3 L1284 80.5 L1328 87.9 L1372 93.6 L1416 97.2 L1460 98.8 L1504 98.9 L1548 98.3 L1592 97.9 L1636 98.5 L1680 100.5"/><path d="M-80 138.8 L-36 151.9 L8 163.7 L52 172.7 L96 178.1 L140 179.5 L184 177.4 L228 172.5 L272 166.1 L316 159.7 L360 154.3 L404 150.8 L448 149.2 L492 149.3 L536 150.2 L580 150.7 L624 149.8 L668 146.6 L712 140.6 L756 132.0 L800 121.6 L844 110.8 L888 100.8 L932 93.4 L976 89.5 L1020 89.8 L1064 94.4 L1108 102.5 L1152 112.9 L1196 124.2 L1240 134.8 L1284 143.6 L1328 149.6 L1372 152.8 L1416 153.6 L1460 152.8 L1504 151.7 L1548 151.2 L1592 152.4 L1636 155.5 L1680 160.4"/><path d="M-80 213.5 L-36 224.7 L8 232.0 L52 234.8 L96 233.3 L140 228.1 L184 220.6 L228 212.4 L272 204.9 L316 199.3 L360 195.9 L404 194.8 L448 195.1 L492 195.8 L536 195.5 L580 193.1 L624 187.9 L668 179.8 L712 169.4 L756 157.9 L800 146.9 L844 137.9 L888 132.6 L932 131.8 L976 135.8 L1020 144.1 L1064 155.6 L1108 168.6 L1152 181.5 L1196 192.7 L1240 201.0 L1284 206.0 L1328 207.7 L1372 207.2 L1416 205.4 L1460 203.9 L1504 203.6 L1548 205.4 L1592 209.3 L1636 214.7 L1680 220.5"/><path d="M-80 278.6 L-36 282.5 L8 282.0 L52 277.5 L96 270.3 L140 261.7 L184 253.3 L228 246.3 L272 241.5 L316 239.0 L360 238.5 L404 238.9 L448 239.1 L492 237.9 L536 234.3 L580 228.1 L624 219.4 L668 209.3 L712 199.0 L756 190.1 L800 184.2 L844 182.3 L888 185.0 L932 192.1 L976 202.6 L1020 215.3 L1064 228.4 L1108 240.3 L1152 249.7 L1196 255.8 L1240 258.6 L1284 258.6 L1328 256.8 L1372 254.5 L1416 252.9 L1460 253.0 L1504 255.0 L1548 258.9 L1592 263.7 L1636 268.2 L1680 271.0"/><path d="M-80 323.3 L-36 320.2 L8 314.4 L52 307.0 L96 299.2 L140 292.2 L184 286.9 L228 283.7 L272 282.4 L316 282.4 L360 282.7 L404 282.4 L448 280.5 L492 276.7 L536 270.7 L580 263.3 L624 255.3 L668 248.0 L712 242.6 L756 240.2 L800 241.5 L844 246.4 L888 254.6 L932 264.9 L976 276.1 L1020 286.7 L1064 295.5 L1108 301.8 L1152 305.0 L1196 305.6 L1240 304.2 L1284 301.8 L1328 299.6 L1372 298.4 L1416 298.7 L1460 300.6 L1504 303.7 L1548 307.0 L1592 309.5 L1636 310.1 L1680 307.9"/><path d="M-80 355.2 L-36 349.7 L8 343.6 L52 337.8 L96 333.0 L140 329.8 L184 328.1 L228 327.6 L272 327.8 L316 328.0 L360 327.3 L404 325.5 L448 322.1 L492 317.5 L536 312.2 L580 307.1 L624 303.0 L668 300.7 L712 300.9 L756 303.8 L800 309.2 L844 316.4 L888 324.6 L932 332.8 L976 339.9 L1020 345.2 L1064 348.4 L1108 349.3 L1152 348.6 L1196 346.7 L1240 344.5 L1284 342.7 L1328 342.0 L1372 342.4 L1416 343.9 L1460 345.8 L1504 347.6 L1548 348.4 L1592 347.4 L1636 344.4 L1680 339.2"/><path d="M-80 388.6 L-36 384.0 L8 380.0 L52 377.0 L96 375.2 L140 374.5 L184 374.5 L228 374.8 L272 374.8 L316 374.0 L360 372.3 L404 369.7 L448 366.4 L492 363.0 L536 360.0 L580 358.1 L624 357.8 L668 359.3 L712 362.7 L756 367.6 L800 373.4 L844 379.4 L888 384.9 L932 389.2 L976 392.0 L1020 393.2 L1064 392.9 L1108 391.5 L1152 389.7 L1196 387.9 L1240 386.7 L1284 386.3 L1328 386.7 L1372 387.7 L1416 388.8 L1460 389.5 L1504 389.2 L1548 387.6 L1592 384.5 L1636 380.0 L1680 374.6"/><path d="M-80 427.9 L-36 424.6 L8 422.4 L52 421.3 L96 421.1 L140 421.4 L184 421.7 L228 421.5 L272 420.6 L316 418.8 L360 416.3 L404 413.4 L448 410.8 L492 408.9 L536 408.2 L580 409.2 L624 411.8 L668 415.9 L712 421.1 L756 426.6 L800 431.9 L844 436.3 L888 439.4 L932 441.0 L976 441.0 L1020 439.8 L1064 438.0 L1108 436.0 L1152 434.3 L1196 433.2 L1240 433.0 L1284 433.5 L1328 434.2 L1372 434.9 L1416 434.9 L1460 433.9 L1504 431.6 L1548 428.0 L1592 423.5 L1636 418.5 L1680 413.6"/><path d="M-80 468.2 L-36 466.2 L8 465.5 L52 465.8 L96 466.4 L140 466.8 L184 466.4 L228 464.9 L272 462.4 L316 459.2 L360 456.0 L404 453.4 L448 452.2 L492 452.9 L536 455.7 L580 460.4 L624 466.8 L668 473.9 L712 481.0 L756 487.2 L800 491.9 L844 494.5 L888 495.0 L932 493.8 L976 491.3 L1020 488.3 L1064 485.4 L1108 483.3 L1152 482.1 L1196 482.0 L1240 482.6 L1284 483.4 L1328 483.6 L1372 482.8 L1416 480.6 L1460 476.7 L1504 471.4 L1548 465.2 L1592 459.0 L1636 453.4 L1680 449.4"/><path d="M-80 507.1 L-36 507.2 L8 508.3 L52 509.5 L96 509.9 L140 508.9 L184 506.5 L228 503.0 L272 498.9 L316 495.3 L360 493.2 L404 493.4 L448 496.4 L492 502.3 L536 510.7 L580 520.6 L624 530.9 L668 540.2 L712 547.6 L756 552.2 L800 553.8 L844 552.6 L888 549.1 L932 544.4 L976 539.5 L1020 535.4 L1064 532.6 L1108 531.4 L1152 531.4 L1196 532.2 L1240 532.7 L1284 532.2 L1328 529.9 L1372 525.4 L1416 518.9 L1460 510.9 L1504 502.3 L1548 494.3 L1592 488.1 L1636 484.6 L1680 484.3"/><path d="M-80 548.4 L-36 550.5 L8 552.2 L52 552.5 L96 550.9 L140 547.6 L184 543.3 L228 538.9 L272 535.9 L316 535.3 L360 538.1 L404 544.6 L448 554.4 L492 566.6 L536 579.8 L580 592.4 L624 602.8 L668 610.0 L712 613.1 L756 612.3 L800 608.2 L844 601.9 L888 594.7 L932 588.1 L976 583.0 L1020 579.9 L1064 578.8 L1108 579.1 L1152 579.8 L1196 579.7 L1240 577.8 L1284 573.4 L1328 566.3 L1372 557.0 L1416 546.6 L1460 536.4 L1504 527.9 L1548 522.5 L1592 521.1 L1636 524.0 L1680 530.9"/><path d="M-80 595.3 L-36 597.2 L8 597.2 L52 595.1 L96 591.5 L140 587.2 L184 583.8 L228 582.5 L272 584.4 L316 590.3 L360 600.0 L404 612.7 L448 627.0 L492 641.3 L536 653.8 L580 662.9 L624 667.7 L668 667.8 L712 663.9 L756 656.8 L800 648.2 L844 639.6 L888 632.2 L932 627.1 L976 624.5 L1020 623.8 L1064 624.3 L1108 624.6 L1152 623.5 L1196 620.0 L1240 613.7 L1284 604.8 L1328 594.1 L1372 583.2 L1416 573.5 L1460 566.7 L1504 564.0 L1548 566.0 L1592 572.7 L1636 583.1 L1680 596.0"/><path d="M-80 646.0 L-36 645.6 L8 643.5 L52 640.3 L96 637.2 L140 635.5 L184 636.4 L228 640.7 L272 648.6 L316 659.7 L360 672.9 L404 686.5 L448 699.0 L492 708.6 L536 714.4 L580 715.7 L624 712.7 L668 706.2 L712 697.6 L756 688.4 L800 680.0 L844 673.5 L888 669.4 L932 667.7 L976 667.6 L1020 668.0 L1064 667.7 L1108 665.6 L1152 661.1 L1196 654.1 L1240 645.1 L1284 635.3 L1328 626.0 L1372 619.0 L1416 615.4 L1460 616.2 L1504 621.5 L1548 630.8 L1592 642.9 L1636 656.3 L1680 669.2"/><path d="M-80 697.6 L-36 695.8 L8 693.7 L52 692.1 L96 692.2 L140 694.7 L184 700.1 L228 708.2 L272 718.3 L316 729.3 L360 739.7 L404 748.3 L448 754.0 L492 756.0 L536 754.3 L580 749.4 L624 742.2 L668 734.1 L712 726.2 L756 719.6 L800 714.9 L844 712.4 L888 711.7 L932 711.9 L976 712.2 L1020 711.4 L1064 708.9 L1108 704.4 L1152 698.1 L1196 690.8 L1240 683.5 L1284 677.4 L1328 673.9 L1372 673.6 L1416 677.0 L1460 683.9 L1504 693.4 L1548 704.5 L1592 715.7 L1636 725.6 L1680 733.2"/><path d="M-80 749.7 L-36 748.6 L8 748.3 L52 749.5 L96 752.6 L140 757.6 L184 764.3 L228 771.9 L272 779.4 L316 786.0 L360 790.7 L404 792.8 L448 792.2 L492 789.1 L536 784.0 L580 777.9 L624 771.5 L668 765.9 L712 761.7 L756 759.0 L800 757.9 L844 757.8 L888 758.2 L932 758.2 L976 757.2 L1020 754.9 L1064 751.2 L1108 746.6 L1152 741.7 L1196 737.3 L1240 734.3 L1284 733.5 L1328 735.3 L1372 739.6 L1416 746.1 L1460 754.0 L1504 762.3 L1548 770.1 L1592 776.3 L1636 780.5 L1680 782.5"/><path d="M-80 801.9 L-36 802.3 L8 804.0 L52 807.0 L96 811.2 L140 816.3 L184 821.5 L228 826.4 L272 830.0 L316 832.0 L360 832.1 L404 830.3 L448 826.8 L492 822.4 L536 817.5 L580 813.0 L624 809.3 L668 806.8 L712 805.5 L756 805.2 L800 805.4 L844 805.7 L888 805.5 L932 804.6 L976 802.6 L1020 799.9 L1064 796.7 L1108 793.7 L1152 791.4 L1196 790.5 L1240 791.2 L1284 793.8 L1328 798.1 L1372 803.5 L1416 809.5 L1460 815.3 L1504 820.3 L1548 823.9 L1592 825.8 L1636 826.0 L1680 825.0"/></g><g class="rings"><circle cx="1330" cy="170" r="150"/><circle cx="1330" cy="170" r="205"/><circle cx="1330" cy="170" r="260"/><circle cx="1330" cy="170" r="315"/><circle cx="240" cy="760" r="120"/><circle cx="240" cy="760" r="175"/><circle cx="240" cy="760" r="230"/></g><g class="ticks"><path d="M1330 0 V40 M1330 300 V340 M1180 170 H1220 M1440 170 H1480"/></g></svg>
     <div class="frame" aria-hidden="true"><i class="c1"></i><i class="c2"></i><i class="c3"></i><i class="c4"></i></div>
     <p class="hud l rec" aria-hidden="true"><i></i>REC</p>
     <p class="hud r" aria-hidden="true">9:16</p>
@@ -245,14 +271,14 @@ footer p{font-size:14.5px;opacity:.85;margin-top:6px;max-width:52ch}
       <p class="brand">CozyKos</p>
       <h1 class="title"><span>Creative Fest</span><span>2027</span></h1>
       <p class="tag">It's Your Time to Shine!</p>
-      <p class="prize"><small>Total hadiah</small><b>Rp38.000.000</b></p>
+      <p class="prize"><small>Total hadiah</small><b>Rp18.000.000</b></p>
       <div class="clock" role="timer" aria-live="off">
         <p class="lbl" data-tc-label>Registrasi dibuka dalam</p>
         <p class="tc" data-tc>00:00:00:00</p>
         <p class="units" aria-hidden="true"><span>hari</span><span>jam</span><span>menit</span><span>detik</span></p>
         <p class="when" data-tc-when>1 Januari 2027, 00.00 WIB</p>
       </div>
-      <a class="btn pri" href="#kategori">Daftar Sekarang</a>
+      <div class="cta-stack"><a class="btn pri" href="#kategori">Daftar Sekarang</a><a class="btn sec" href="#final-submission">Final Submission</a></div>
     </div>
   </section>
 </main>
@@ -263,8 +289,8 @@ footer p{font-size:14.5px;opacity:.85;margin-top:6px;max-width:52ch}
 
   <section class="hub-top">
     <div class="wrap">
-      <h1>3 kategori lomba</h1>
-      <p class="sum">Total hadiah <b>Rp38.000.000</b> untuk 28 penghargaan. Pilih kategori yang sesuai, lalu daftar.</p>
+      <h1>2 kategori lomba</h1>
+      <p class="sum">Total hadiah <b>Rp18.000.000</b>. Pilih kategori yang sesuai, lalu daftar.</p>
     </div>
   </section>
 
@@ -272,43 +298,28 @@ footer p{font-size:14.5px;opacity:.85;margin-top:6px;max-width:52ch}
     <div class="wrap">
       <div class="cats">
         <article class="cat A">
-          <div class="cat-h"><small>Kategori A</small><h3>Hybrid Stories</h3><p class="amt">Total hadiah<b>Rp15.000.000</b></p></div>
+          <div class="cat-h"><small>Kategori A</small><h3>Hybrid Creative</h3></div>
           <dl>
-            <div><dt>Untuk</dt><dd>Masyarakat umum se-Indonesia</dd></div>
+            <div><dt>Untuk</dt><dd>Seluruh masyarakat Indonesia</dd></div>
             <div><dt>Teknik</dt><dd>Footage nyata + visual generative AI</dd></div>
             <div><dt>Durasi</dt><dd>60–180 detik</dd></div>
-            <div><dt>Jalur</dt><dd>1 jalur</dd></div>
-            <div><dt>Peserta</dt><dd>Individu atau tim, maks. 4 orang</dd></div>
-            <div><dt>Juara</dt><dd>5 juara utama</dd></div>
+            <div><dt>Peserta</dt><dd>Individu atau tim</dd></div>
+            <div><dt>Juara</dt><dd>4 juara utama + 1 juara konten viral</dd></div>
           </dl>
-          <div class="go"><a class="btn pri" href="#hybrid-stories">Daftar kategori A</a></div>
+          <div class="go"><a class="btn pri" href="#hybrid-creative">Daftar kategori A</a></div>
         </article>
         <article class="cat B">
-          <div class="cat-h"><small>Kategori B</small><h3>Creative Hunt</h3><p class="amt">Total hadiah<b>Rp8.500.000</b></p></div>
+          <div class="cat-h"><small>Kategori B</small><h3>Create Your Way</h3></div>
           <dl>
-            <div><dt>Untuk</dt><dd>Kreator berdomisili di Jawa Timur</dd></div>
-            <div><dt>Teknik</dt><dd>Bebas, termasuk full AI</dd></div>
+            <div><dt>Untuk</dt><dd>Mahasiswa, konten kreator, dan masyarakat umum di Jawa Timur</dd></div>
+            <div><dt>Teknik</dt><dd>Full footage real, full AI, atau bebas</dd></div>
             <div><dt>Durasi</dt><dd>60–180 detik</dd></div>
-            <div><dt>Jalur</dt><dd>1 jalur</dd></div>
-            <div><dt>Peserta</dt><dd>Individu atau tim, maks. 4 orang</dd></div>
-            <div><dt>Juara</dt><dd>4 juara + 3 penawaran kerja sama 6 bulan</dd></div>
+            <div><dt>Peserta</dt><dd>Individu atau tim</dd></div>
+            <div><dt>Juara</dt><dd>3 juara utama + penawaran kerja sama 6 bulan + 1 juara konten viral</dd></div>
           </dl>
-          <div class="go"><a class="btn pri" href="#creative-hunt">Daftar kategori B</a></div>
-        </article>
-        <article class="cat C">
-          <div class="cat-h"><small>Kategori C</small><h3>Cozy Creator</h3><p class="amt">Total hadiah<b>Rp13.000.000</b></p></div>
-          <dl>
-            <div><dt>Untuk</dt><dd>Penghuni aktif CozyKos</dd></div>
-            <div><dt>Teknik</dt><dd>Dokumentasi pengalaman nyata</dd></div>
-            <div><dt>Durasi</dt><dd>30–120 detik</dd></div>
-            <div><dt>Jalur</dt><dd>7 subkategori (C1–C7)</dd></div>
-            <div><dt>Peserta</dt><dd>Individu atau tim, maks. 4 orang</dd></div>
-            <div><dt>Juara</dt><dd>14 juara + 3 special awards</dd></div>
-          </dl>
-          <div class="go"><a class="btn pri" href="#cozy-creator">Daftar kategori C</a></div>
+          <div class="go"><a class="btn pri" href="#create-your-way">Daftar kategori B</a></div>
         </article>
       </div>
-      <p class="note fav">Ditambah 2 hadiah Favorit untuk kategori A dan B, masing-masing Rp750.000.</p>
     </div>
   </section>
 
@@ -319,8 +330,8 @@ footer p{font-size:14.5px;opacity:.85;margin-top:6px;max-width:52ch}
         <li><b>Daftar</b><span>Pilih kategori, isi formulir, dan simpan ID entri.</span></li>
         <li><b>Verifikasi</b><span>Panitia mengecek syarat sesuai kategori.</span></li>
         <li><b>Produksi</b><span>Buat video dengan guidebook dan Creative Asset Kit.</span></li>
-        <li><b>Pre-screening</b><span>Kirim file video untuk dicek sebelum tayang.</span></li>
-        <li><b>Upload dan submit</b><span>Posting Reels, lalu kirim link dan ID entri.</span></li>
+        <li><b>Upload dan pre-screening</b><span>Upload video dan kirim undangan Collab.</span></li>
+        <li><b>Submit</b><span>Isi form final submission setelah video di-upload.</span></li>
         <li><b>Penjurian</b><span>Karya dinilai juri, pemenang diumumkan.</span></li>
       </ol>
     </div>
@@ -331,11 +342,11 @@ footer p{font-size:14.5px;opacity:.85;margin-top:6px;max-width:52ch}
       <h2>Jadwal</h2>
       <ol class="tl">
         <li class="key"><time>1 Jan 2027<small>00.00 WIB</small></time><span>Registrasi dibuka</span></li>
-        <li><time>20 Jan<small>sampai 17 Feb</small></time><span>Periode upload resmi Instagram Reels</span></li>
-        <li><time>15 Feb<small>23.59 WIB</small></time><span>Registrasi ditutup</span></li>
+        <li><time>5 Jan<small>sampai 17 Feb</small></time><span>Periode upload resmi Instagram Reels</span></li>
+        <li><time>16 Feb<small>23.59 WIB</small></time><span>Registrasi ditutup</span></li>
         <li class="key"><time>17 Feb<small>23.59 WIB</small></time><span>Final submission ditutup</span></li>
-        <li class="key"><time>23 Feb</time><span>Pengumuman pemenang</span></li>
-        <li><time>24–25 Feb</time><span>Awarding dan pencairan hadiah</span></li>
+        <li class="key"><time>23–25 Feb</time><span>Pengumuman pemenang</span></li>
+        <li><time>26 Feb–2 Mar</time><span>Pencairan hadiah</span></li>
       </ol>
     </div>
   </section>
@@ -346,10 +357,9 @@ footer p{font-size:14.5px;opacity:.85;margin-top:6px;max-width:52ch}
       <div class="faq">
         <details><summary>Apakah pendaftarannya berbayar?</summary><p>Tidak. Pendaftaran gratis dan tidak ada kewajiban membeli produk atau ikut investasi.</p></details>
         <details><summary>Boleh ikut lebih dari satu kategori?</summary><p>Boleh, asalkan memenuhi syarat dan setiap kategori memakai karya yang berbeda. Satu video tidak boleh dikirim ke beberapa kategori.</p></details>
-        <details><summary>Saya bukan penghuni CozyKos. Bisa ikut?</summary><p>Bisa. Kategori A terbuka untuk seluruh Indonesia dan kategori B untuk kreator yang berdomisili di Jawa Timur. Kategori C khusus penghuni aktif CozyKos.</p></details>
-        <details><summary>Berapa usia minimal peserta?</summary><p>17 tahun. Untuk tim, semua anggota harus memenuhi syarat ini.</p></details>
-        <details><summary>Harus shooting di lokasi CozyKos?</summary><p>Untuk kategori A dan B tidak wajib. CozyKos menyediakan Creative Asset Kit berisi footage, render 3D, logo, dan fact sheet resmi.</p></details>
-        <details><summary>Apakah likes dan views menentukan juara?</summary><p>Tidak untuk juara utama. Juara ditentukan dari penilaian juri. Views hanya dipakai untuk hadiah Favorit dan Most Viral Content.</p></details>
+        <details><summary>Saya bukan penghuni CozyKos. Bisa ikut?</summary><p>Bisa. Kategori A terbuka untuk seluruh masyarakat Indonesia. Kategori B terbuka untuk mahasiswa, konten kreator, dan masyarakat umum di Jawa Timur.</p></details>
+        <details><summary>Harus shooting di lokasi CozyKos?</summary><p>Tidak wajib. Kalau kamu perlu shooting langsung di lokasi CozyKos, hubungi panitia lewat WhatsApp untuk mengatur jadwal dan izinnya. Kalau tidak ingin shooting langsung, penyelenggara sudah menyiapkan beberapa footage CozyKos yang bisa kamu pakai.</p></details>
+        <details><summary>Apakah likes dan views menentukan juara?</summary><p>Tidak untuk juara utama. Juara ditentukan dari penilaian juri. Views hanya dipakai untuk menentukan Juara Konten Viral.</p></details>
       </div>
     </div>
   </section>
@@ -364,22 +374,15 @@ footer p{font-size:14.5px;opacity:.85;margin-top:6px;max-width:52ch}
       <a class="back" href="#kategori">Semua kategori</a>
 
       <div data-cat="A">
-        <small>Kategori A</small><h1>Hybrid Stories</h1>
-        <p class="lead">Gabungkan footage nyata dengan visual generative AI untuk menyampaikan value CozyKos. Terbuka untuk peserta dari seluruh Indonesia.</p>
-        <div class="facts"><div><span>Untuk</span><b>Seluruh Indonesia</b></div><div><span>Durasi</span><b>60–180 detik</b></div><div><span>Format</span><b>MP4 vertikal 9:16</b></div><div><span>Total hadiah</span><b>Rp15.000.000</b></div></div>
+        <small>Kategori A</small><h1>Hybrid Creative</h1>
+        <p class="lead">Gabungkan footage nyata dengan visual generative AI untuk menyampaikan value CozyKos. Terbuka untuk seluruh masyarakat Indonesia.</p>
+        <div class="facts"><div><span>Untuk</span><b>Seluruh Indonesia</b></div><div><span>Durasi</span><b>60–180 detik</b></div><div><span>Format</span><b>MP4 vertikal 9:16</b></div><div><span>Juara</span><b>4 utama + 1 konten viral</b></div></div>
       </div>
 
       <div data-cat="B">
-        <small>Kategori B</small><h1>Creative Hunt</h1>
-        <p class="lead">Konsep dan teknik bebas, termasuk full AI, khusus kreator yang berdomisili di Jawa Timur. Juara 1–3 mendapat penawaran kerja sama kreatif berbayar selama 6 bulan.</p>
-        <div class="facts"><div><span>Untuk</span><b>Domisili Jawa Timur</b></div><div><span>Durasi</span><b>60–180 detik</b></div><div><span>Format</span><b>MP4 vertikal 9:16</b></div><div><span>Total hadiah</span><b>Rp8.500.000</b></div></div>
-      </div>
-
-      <div data-cat="C">
-        <small>Kategori C</small><h1>Cozy Creator</h1>
-        <p class="lead">Jalur khusus penghuni aktif CozyKos. Ceritakan keseharian dan pengalaman tinggal di CozyKos lewat tujuh subkategori.</p>
-        <div class="facts"><div><span>Untuk</span><b>Penghuni aktif CozyKos</b></div><div><span>Durasi</span><b>30–120 detik</b></div><div><span>Format</span><b>Vertikal 9:16</b></div><div><span>Total hadiah</span><b>Rp13.000.000</b></div></div>
-        <ul class="subs"><li><b>C1</b>A Day in CozyKos</li><li><b>C2</b>Room Tour CozyKos</li><li><b>C3</b>Kuliah dari CozyKos</li><li><b>C4</b>Best Room Setup</li><li><b>C5</b>Funny Anak Kos Story</li><li><b>C6</b>Cinematic CozyKos</li><li><b>C7</b>My CozyKos Story</li></ul>
+        <small>Kategori B</small><h1>Create Your Way</h1>
+        <p class="lead">Teknik bebas: full footage real, full AI, atau gaya lain. Untuk mahasiswa, konten kreator, dan masyarakat umum di Jawa Timur. Juara 1–3 mendapat penawaran kerja sama kreatif berbayar selama 6 bulan.</p>
+        <div class="facts"><div><span>Untuk</span><b>Jawa Timur</b></div><div><span>Durasi</span><b>60–180 detik</b></div><div><span>Format</span><b>MP4 vertikal 9:16</b></div><div><span>Juara</span><b>3 utama + 1 konten viral</b></div></div>
       </div>
 
       <p class="more">Ketentuan lengkap, kriteria penilaian, dan rincian hadiah ada di guidebook. Unduh di Pusat peserta di bawah.</p>
@@ -395,8 +398,6 @@ footer p{font-size:14.5px;opacity:.85;margin-top:6px;max-width:52ch}
         <li><div class="t"><span class="ic" aria-hidden="true">PDF</span><div><b>Syarat dan ketentuan</b><span>T&amp;C resmi, hak karya, dan privasi</span></div></div><span data-doc="tnc" data-kind="unduh"></span></li>
         <li><div class="t"><span class="ic" aria-hidden="true">PDF</span><div><b>Project Fact Sheet</b><span>Data proyek dan klaim resmi yang boleh dipakai</span></div></div><span data-doc="factSheet" data-kind="unduh"></span></li>
         <li><div class="t"><span class="ic lk" aria-hidden="true">URL</span><div><b>Creative Asset Kit</b><span>Footage, render 3D, logo, dan materi brand</span></div></div><span data-doc="assetKit" data-kind="buka"></span></li>
-        <li><div class="t"><span class="ic lk" aria-hidden="true">URL</span><div><b>Form pre-screening</b><span>Kirim file video sebelum upload ke Instagram</span></div></div><span data-doc="prescreening" data-kind="buka"></span></li>
-        <li><div class="t"><span class="ic lk" aria-hidden="true">URL</span><div><b>Form final submission</b><span>Kirim link Reels, ID entri, dan bukti Collab</span></div></div><span data-doc="submission" data-kind="buka"></span></li>
       </ul>
     </div>
   </section>
@@ -404,28 +405,11 @@ footer p{font-size:14.5px;opacity:.85;margin-top:6px;max-width:52ch}
   <section class="band alt" id="daftar">
     <div class="narrow">
       <h2 id="formTitle">Formulir pendaftaran</h2>
-      <p class="intro">Satu formulir untuk satu entri. Setelah terkirim kamu menerima ID entri lewat layar ini dan email.</p>
+      <p class="intro">Satu formulir untuk satu entri. Setelah terkirim, kode entri kamu langsung muncul di layar ini.</p>
       <div class="state" id="state" role="status" hidden></div>
 
       <form id="reg" novalidate>
         <div class="summary" id="summary" role="alert" tabindex="-1"></div>
-
-        <fieldset id="fs-sub" class="C">
-          <legend>Pilih subkategori</legend>
-          <p class="fh">Satu karya hanya untuk satu subkategori. Mau ikut subkategori lain? Kirim formulir lagi dengan karya berbeda.</p>
-          <div class="f" id="f-sub">
-            <div class="opts">
-              <div class="opt"><input type="radio" name="sub" id="s-C1" value="C1"><label for="s-C1"><b>C1 A Day in CozyKos</b><span>Daily vlog</span></label></div>
-              <div class="opt"><input type="radio" name="sub" id="s-C2" value="C2"><label for="s-C2"><b>C2 Room Tour CozyKos</b><span>Kamar dan fasilitas</span></label></div>
-              <div class="opt"><input type="radio" name="sub" id="s-C3" value="C3"><label for="s-C3"><b>C3 Kuliah dari CozyKos</b><span>Khusus mahasiswa aktif</span></label></div>
-              <div class="opt"><input type="radio" name="sub" id="s-C4" value="C4"><label for="s-C4"><b>C4 Best Room Setup</b><span>Room styling</span></label></div>
-              <div class="opt"><input type="radio" name="sub" id="s-C5" value="C5"><label for="s-C5"><b>C5 Funny Anak Kos Story</b><span>Komedi</span></label></div>
-              <div class="opt"><input type="radio" name="sub" id="s-C6" value="C6"><label for="s-C6"><b>C6 Cinematic CozyKos</b><span>Sinematografi</span></label></div>
-              <div class="opt"><input type="radio" name="sub" id="s-C7" value="C7"><label for="s-C7"><b>C7 My CozyKos Story</b><span>Pengalaman dan ekosistem</span></label></div>
-            </div>
-            <p class="msg" data-for="sub"></p>
-          </div>
-        </fieldset>
 
         <fieldset>
           <legend>Data peserta</legend>
@@ -433,25 +417,30 @@ footer p{font-size:14.5px;opacity:.85;margin-top:6px;max-width:52ch}
           <div class="f"><label for="nama">Nama lengkap</label><input type="text" id="nama" autocomplete="name" maxlength="80"><p class="msg" data-for="nama"></p></div>
           <div class="row">
             <div class="f"><label for="lahir">Tanggal lahir</label><input type="date" id="lahir" autocomplete="bday"><p class="msg" data-for="lahir"></p></div>
-            <div class="f"><label for="ig">Username Instagram</label><input type="text" id="ig" placeholder="namakamu" autocapitalize="none" maxlength="31"><small>Akun harus publik selama lomba.</small><p class="msg" data-for="ig"></p></div>
+            <div class="f"><label for="statusP">Status</label>
+              <select id="statusP"><option value="">Pilih status</option><option>Mahasiswa</option><option>Konten Kreator</option><option>Pekerja</option><option>Umum</option></select>
+              <p class="msg" data-for="statusP"></p></div>
           </div>
           <div class="row">
-            <div class="f"><label for="kota">Kota/kabupaten domisili</label><input type="text" id="kota" autocomplete="address-level2" maxlength="60"><p class="msg" data-for="kota"></p></div>
+            <div class="f"><label for="ig">Username Instagram</label><input type="text" id="ig" placeholder="namakamu" autocapitalize="none" maxlength="31"><small>Akun harus publik selama lomba.</small><p class="msg" data-for="ig"></p></div>
+            <div class="f"><label for="tt">Username TikTok</label><input type="text" id="tt" placeholder="namakamu" autocapitalize="none" maxlength="25"><small>Opsional, isi kalau punya.</small><p class="msg" data-for="tt"></p></div>
+          </div>
+          <div class="row">
             <div class="f"><label for="prov">Provinsi domisili</label>
               <select id="prov"><option value="">Pilih provinsi</option><option>Aceh</option><option>Sumatera Utara</option><option>Sumatera Barat</option><option>Riau</option><option>Kepulauan Riau</option><option>Jambi</option><option>Sumatera Selatan</option><option>Kepulauan Bangka Belitung</option><option>Bengkulu</option><option>Lampung</option><option>DKI Jakarta</option><option>Jawa Barat</option><option>Banten</option><option>Jawa Tengah</option><option>DI Yogyakarta</option><option>Jawa Timur</option><option>Bali</option><option>Nusa Tenggara Barat</option><option>Nusa Tenggara Timur</option><option>Kalimantan Barat</option><option>Kalimantan Tengah</option><option>Kalimantan Selatan</option><option>Kalimantan Timur</option><option>Kalimantan Utara</option><option>Sulawesi Utara</option><option>Gorontalo</option><option>Sulawesi Tengah</option><option>Sulawesi Barat</option><option>Sulawesi Selatan</option><option>Sulawesi Tenggara</option><option>Maluku</option><option>Maluku Utara</option><option>Papua</option><option>Papua Barat</option><option>Papua Barat Daya</option><option>Papua Tengah</option><option>Papua Pegunungan</option><option>Papua Selatan</option></select>
               <p class="msg" data-for="prov"></p></div>
+            <div class="f"><label for="wa">Nomor WhatsApp</label><input type="tel" id="wa" autocomplete="tel" placeholder="08xxxxxxxxxx" maxlength="18"><small>Dipakai lagi saat Final Submission.</small><p class="msg" data-for="wa"></p></div>
           </div>
-          <div class="row">
-            <div class="f"><label for="email">Email</label><input type="email" id="email" autocomplete="email" maxlength="100"><small>ID entri juga dikirim ke sini.</small><p class="msg" data-for="email"></p></div>
-            <div class="f"><label for="wa">Nomor WhatsApp</label><input type="tel" id="wa" autocomplete="tel" placeholder="08xxxxxxxxxx" maxlength="18"><p class="msg" data-for="wa"></p></div>
-          </div>
+          <div class="f"><label for="sumber">Dari mana kamu tahu event ini?</label>
+            <select id="sumber"><option value="">Pilih salah satu</option><option>Ads Instagram</option><option>Ads Facebook</option><option>Postingan Instagram</option><option>Postingan Facebook</option><option>TikTok</option><option>Threads</option><option>Teman atau komunitas</option><option>Kampus</option><option>Media partner</option><option>Influencer atau kreator</option><option>MyCozyKos atau grup penghuni</option><option>Poster di kawasan CozyKos</option><option>Lainnya</option></select>
+            <p class="msg" data-for="sumber"></p></div>
         </fieldset>
 
         <fieldset>
           <legend>Individu atau tim</legend>
           <div class="opts" style="grid-template-columns:repeat(2,minmax(0,1fr))">
             <div class="opt"><input type="radio" name="tipe" id="tp-i" value="Individu" checked><label for="tp-i"><b>Individu</b><span>Ikut sendiri</span></label></div>
-            <div class="opt"><input type="radio" name="tipe" id="tp-t" value="Tim"><label for="tp-t"><b>Tim</b><span>2–4 orang termasuk ketua</span></label></div>
+            <div class="opt"><input type="radio" name="tipe" id="tp-t" value="Tim"><label for="tp-t"><b>Tim</b></label></div>
           </div>
           <div id="team" hidden style="margin-top:16px">
             <p class="fh" style="margin:0 0 12px">Tambahkan anggota selain ketua, maksimal 3 orang.</p>
@@ -463,52 +452,10 @@ footer p{font-size:14.5px;opacity:.85;margin-top:6px;max-width:52ch}
           </div>
         </fieldset>
 
-        <fieldset data-only="B">
-          <legend>Domisili Jawa Timur</legend>
-          <div class="box">
-            <p>Bukti KTP atau dokumen domisili diminta lewat kanal privat saat verifikasi, tidak lewat formulir ini.</p>
-            <label class="chk" id="c-jatim"><input type="checkbox" id="jatim"><span>Saya dan seluruh anggota tim berdomisili di Jawa Timur dan bisa menunjukkan buktinya.</span></label>
-            <p class="msg" data-for="jatim"></p>
-          </div>
-        </fieldset>
-
-        <fieldset data-only="C">
-          <legend>Status penghuni</legend>
-          <div class="box">
-            <p>Status penghuni diverifikasi oleh ME atau MyCozyKos. Nomor kamar tidak perlu dicantumkan.</p>
-            <div class="row">
-              <div class="f"><label for="properti">Properti CozyKos</label>
-                <select id="properti"><option value="">Pilih properti</option><option>Sigura-gura</option><option>Brawijaya</option><option>Maahyra</option><option>The SouthGrove</option><option>Harmoni</option><option>Lainnya</option></select>
-                <p class="msg" data-for="properti"></p></div>
-              <div class="f"><label for="penghuni">Nama penghuni terdaftar</label><input type="text" id="penghuni" maxlength="80"><small>Nama anggota tim yang tercatat sebagai penghuni.</small><p class="msg" data-for="penghuni"></p></div>
-            </div>
-            <label class="chk" id="c-tenant"><input type="checkbox" id="tenant"><span>Saya atau salah satu anggota tim adalah penghuni aktif CozyKos dan bersedia diverifikasi.</span></label>
-            <p class="msg" data-for="tenant"></p>
-            <div data-only="C3">
-              <div class="f" style="margin-top:10px"><label for="kampus">Nama kampus (khusus C3)</label><input type="text" id="kampus" maxlength="100"><p class="msg" data-for="kampus"></p></div>
-              <label class="chk" id="c-mhs"><input type="checkbox" id="mhs"><span>Saya mahasiswa aktif dan bersedia menunjukkan bukti saat verifikasi.</span></label>
-              <p class="msg" data-for="mhs"></p>
-            </div>
-          </div>
-        </fieldset>
-
-        <fieldset>
-          <legend>Tentang karya</legend>
-          <div class="f"><label for="judul">Judul sementara (opsional)</label><input type="text" id="judul" maxlength="100"></div>
-          <label class="chk"><input type="checkbox" id="performa"><span id="perfLabel">Saya ingin ikut penghargaan performa dan bersedia mengirim bukti Instagram Insights.</span></label>
-          <div class="f" style="margin-top:8px"><label for="sumber">Dari mana kamu tahu event ini?</label>
-            <select id="sumber"><option value="">Pilih salah satu</option><option>Instagram CozyKos</option><option>Akun event Creative Fest</option><option>Teman atau komunitas</option><option>Kampus</option><option>Media partner</option><option>Influencer atau kreator</option><option>MyCozyKos, ME, atau grup tenant</option><option>Poster di kawasan CozyKos</option><option>Lainnya</option></select>
-            <p class="msg" data-for="sumber"></p></div>
-        </fieldset>
-
         <fieldset>
           <legend>Persetujuan</legend>
-          <label class="chk" id="c-k1"><input type="checkbox" id="k1"><span>Saya dan seluruh anggota memenuhi persyaratan kategori dan berusia minimal 17 tahun.</span></label>
-          <label class="chk" id="c-k2"><input type="checkbox" id="k2"><span>Karya ini berbeda dari entri lain, merupakan kontribusi kreatif kami, dan belum dipublikasikan sebelum disetujui panitia.</span></label>
-          <label class="chk" id="c-k3"><input type="checkbox" id="k3"><span>Saya memahami periode upload 20 Januari sampai 17 Februari 2027 dan bahwa undangan Collab tidak menjamin diterima.</span></label>
-          <label class="chk" id="c-k4"><input type="checkbox" id="k4"><span id="k4t">Jika menjadi finalis, saya bersedia menjalani verifikasi.</span></label>
-          <label class="chk" id="c-k5"><input type="checkbox" id="k5"><span>Saya menyetujui <span id="tncName">syarat dan ketentuan</span> yang berlaku, termasuk izin terbatas penggunaan karya dan pemrosesan data untuk keperluan lomba.</span></label>
-          <label class="chk"><input type="checkbox" id="mkt"><span>Opsional: saya bersedia menerima info dan promo CozyKos di luar event ini.</span></label>
+          <label class="chk" id="c-k1"><input type="checkbox" id="k1"><span>Saya dan seluruh anggota telah memenuhi persyaratan kategori ini.</span></label>
+          <label class="chk" id="c-k2"><input type="checkbox" id="k2"><span>Saya menyetujui <span id="tncName">syarat dan ketentuan</span> yang berlaku, termasuk izin terbatas penggunaan karya dan pemrosesan data untuk keperluan lomba.</span></label>
           <p class="msg" data-for="consent"></p>
         </fieldset>
 
@@ -519,17 +466,69 @@ footer p{font-size:14.5px;opacity:.85;margin-top:6px;max-width:52ch}
       <div class="slate" id="slate" hidden tabindex="-1">
         <div class="slate-top" aria-hidden="true"></div>
         <div class="slate-in">
-          <h3>Pendaftaran terkirim</h3>
-          <p class="sid" id="sId"></p>
+          <h3>Pendaftaran berhasil</h3>
+          <div class="codebox">
+            <small>Kode entri kamu</small>
+            <p class="code" id="sId"></p>
+            <p class="code-note">Simpan kode ini. Kode entri dibutuhkan untuk Final Submission dan saat menghubungi penyelenggara.</p>
+          </div>
           <p class="note" id="sNote"></p>
           <div class="sgrid"><p><span>Kategori</span><b id="sJalur"></b></p><p><span>Atas nama</span><b id="sNama"></b></p><p><span>Waktu</span><b id="sTime"></b></p></div>
           <h4>Langkah berikutnya</h4>
           <ol class="next">
-            <li>Simpan ID entri ini untuk pre-screening dan final submission.</li>
-            <li id="sVerif">Tunggu hasil verifikasi, paling lama 2 hari kerja.</li>
+            <li>Screenshot halaman ini atau salin kode entri di atas.</li>
             <li>Unduh guidebook dan Creative Asset Kit di Pusat peserta.</li>
+            <li>Upload video di Instagram Reels dan kirim undangan Collab ke <span data-ig>@cozyfest.id</span>.</li>
+            <li>Isi Final Submission dengan kode entri ini.</li>
           </ol>
-          <div class="acts"><button class="btn pri" type="button" id="copyId">Salin ID</button><button class="btn" type="button" id="again">Daftar entri lain</button></div>
+          <div class="acts"><button class="btn pri" type="button" id="copyId">Salin kode entri</button><a class="btn" href="#final-submission">Ke Final Submission</a><button class="btn" type="button" id="again">Daftar kategori lain</button></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ============ 4. FINAL SUBMISSION ============ -->
+<main class="view" id="v-final" hidden>
+  <header class="bar"><div class="wrap"><a class="logo" href="#"><i aria-hidden="true"></i>CozyKos Creative Fest 2027</a><span class="mini-tc" data-tc-mini></span></div></header>
+  <section class="fin-top">
+    <div class="narrow">
+      <a class="back" href="#">Halaman utama</a>
+      <h1>Final Submission</h1>
+      <p class="lead">Kirim link Instagram Reels karyamu setelah video di-upload. Siapkan kode entri yang kamu dapat saat mendaftar.</p>
+      <p class="due">Ditutup 17 Februari 2027, 23.59 WIB</p>
+    </div>
+  </section>
+  <section class="band alt">
+    <div class="narrow">
+      <div class="state" id="fState" role="status" hidden></div>
+      <form id="fin" novalidate>
+        <div class="summary" id="fSummary" role="alert" tabindex="-1"></div>
+        <fieldset>
+          <legend>Data karya</legend>
+          <div class="row">
+            <div class="f"><label for="fCode">Kode entri</label><input type="text" id="fCode" placeholder="HC123" autocapitalize="characters" autocomplete="off" maxlength="12"><small>Kode yang muncul setelah kamu mendaftar, misalnya HC123 atau CYW123.</small><p class="msg" data-for="fCode"></p></div>
+            <div class="f"><label for="fWa">Nomor WhatsApp saat mendaftar</label><input type="tel" id="fWa" placeholder="08xxxxxxxxxx" maxlength="18"><small>Untuk memastikan yang mengirim adalah pemilik kode entri.</small><p class="msg" data-for="fWa"></p></div>
+          </div>
+          <div class="f"><label for="fLink">Link Instagram Reels</label><input type="url" id="fLink" placeholder="https://www.instagram.com/reel/..." autocapitalize="none"><p class="msg" data-for="fLink"></p></div>
+        </fieldset>
+        <fieldset>
+          <legend>Persetujuan</legend>
+          <label class="chk" id="c-f1"><input type="checkbox" id="f1"><span>Saya memastikan tautan karya bisa diakses publik.</span></label>
+          <label class="chk" id="c-f2"><input type="checkbox" id="f2"><span>Saya mengonfirmasi bahwa karya yang dipublikasikan adalah versi yang telah disetujui panitia.</span></label>
+          <p class="msg" data-for="fconsent"></p>
+        </fieldset>
+        <div class="hp" aria-hidden="true"><label for="fWebsite">Website</label><input type="text" id="fWebsite" tabindex="-1" autocomplete="off"></div>
+        <div class="submit"><button class="btn pri" type="submit" id="fSend">Kirim</button><small id="fNote"></small></div>
+      </form>
+      <div class="slate" id="fSlate" hidden tabindex="-1">
+        <div class="slate-top" aria-hidden="true"></div>
+        <div class="slate-in">
+          <h3>Final submission diterima</h3>
+          <div class="codebox"><small>Kode entri</small><p class="code" id="fsId"></p><p class="code-note" id="fsLink"></p></div>
+          <p class="note" id="fsNote"></p>
+          <p style="margin-top:14px">Kalau link-nya perlu diganti, kirim ulang form ini dengan kode entri yang sama sebelum 17 Februari 2027 pukul 23.59 WIB. Panitia memakai link yang terakhir dikirim.</p>
+          <div class="acts" style="margin-top:18px"><a class="btn pri" href="#">Kembali ke halaman utama</a><button class="btn" type="button" id="fAgain">Kirim lagi</button></div>
         </div>
       </div>
     </div>
@@ -542,14 +541,14 @@ footer p{font-size:14.5px;opacity:.85;margin-top:6px;max-width:52ch}
     <div class="contact">
       <a class="cbtn" id="waBtn" href="#" target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#25d366" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/><path fill="#fff" d="M8.6 7.2c-.2-.5-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4s-1.1 1.1-1.1 2.7 1.2 3.1 1.3 3.3c.2.2 2.3 3.6 5.6 4.9 2.8 1.1 3.3.9 3.9.8.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5l-.7-.4-2-1c-.3-.1-.5-.2-.7.2l-.9 1.2c-.2.2-.4.2-.7.1-.3-.2-1.3-.5-2.5-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.5-.5.3-.5c.1-.2 0-.4 0-.5l-.9-2.3z"/></svg>
-        <span><small>WhatsApp panitia</small><span id="waText">Nomor menyusul</span></span>
+        <span><small>WhatsApp panitia</small><span id="waText">0812-1768-0012</span></span>
       </a>
-      <a class="cbtn" id="igBtn" href="https://www.instagram.com/cozykosfest/" target="_blank" rel="noopener">
+      <a class="cbtn" id="igBtn" href="https://www.instagram.com/cozyfest.id/" target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="igg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#f9ce34"/><stop offset=".5" stop-color="#ee2a7b"/><stop offset="1" stop-color="#6228d7"/></linearGradient></defs><rect x="2" y="2" width="20" height="20" rx="6" fill="url(#igg)"/><rect x="6.5" y="6.5" width="11" height="11" rx="5.5" fill="none" stroke="#fff" stroke-width="2"/><circle cx="17.3" cy="6.8" r="1.3" fill="#fff"/></svg>
-        <span><small>Instagram</small><span data-ig>@cozykosfest</span></span>
+        <span><small>Instagram</small><span data-ig>@cozyfest.id</span></span>
       </a>
     </div>
-    <p class="fraud">Panitia tidak pernah meminta biaya klaim hadiah, password, atau kode OTP. Informasi resmi hanya dari halaman ini dan akun <span data-ig>@cozykosfest</span>.</p>
+    <p class="fraud">Panitia tidak pernah meminta biaya klaim hadiah, password, atau kode OTP. Informasi resmi hanya dari halaman ini dan akun <span data-ig>@cozyfest.id</span>.</p>
   </div>
 </footer>
 <div class="toast" id="toast" role="status"></div>
@@ -559,25 +558,26 @@ footer p{font-size:14.5px;opacity:.85;margin-top:6px;max-width:52ch}
 /* ================= PENGATURAN: ubah bagian ini saja ================= */
 const CONFIG = {
   endpoint: '',                    // URL Web App Google Apps Script (berakhiran /exec). Kosong = mode demo.
-  whatsapp: '',                    // nomor admin, contoh: '6281234567890'
+  whatsapp: '6281217680012',       // nomor admin format 62, tanpa + dan spasi
   waMessage: 'Halo panitia CozyKos Creative Fest 2027, saya mau bertanya tentang ',
-  instagram: 'cozykosfest',        // tanpa @
+  instagram: 'cozyfest.id',        // tanpa @
   tncVersion: 'T&C v1.0',
   openAt:        '2027-01-01T00:00:00+07:00',
-  regCloseAt:    '2027-02-15T23:59:59+07:00',
-  submitCloseAt: '2027-02-17T23:59:59+07:00',
-  announceAt:    '2027-02-23T00:00:00+07:00',
+  regCloseAt:    '2027-02-16T23:59:59+07:00',
+  submitOpenAt:  '2027-01-05T00:00:00+07:00',   // Final Submission mulai dibuka
+  eventEndAt:    '2027-02-17T23:59:59+07:00',   // akhir event & batas Final Submission
   docs: {                          // isi dengan link https (Google Drive, dsb.). Kosong = "Segera tersedia".
-    guidebook: { A:'', B:'', C:'' },
-    tnc: '', factSheet: '', assetKit: '', prescreening: '', submission: ''
+    guidebook: { A:'', B:'' },
+    tnc: '', factSheet: '', assetKit: ''
   }
 };
 /* ==================================================================== */
 
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const T=k=>new Date(CONFIG[k]).getTime();
-const CATS={A:{slug:'hybrid-stories',name:'Hybrid Stories'},B:{slug:'creative-hunt',name:'Creative Hunt'},C:{slug:'cozy-creator',name:'Cozy Creator'}};
-const JALUR={A:'A Hybrid Stories',B:'B Creative Hunt',C1:'C1 A Day in CozyKos',C2:'C2 Room Tour CozyKos',C3:'C3 Kuliah dari CozyKos',C4:'C4 Best Room Setup',C5:'C5 Funny Anak Kos Story',C6:'C6 Cinematic CozyKos',C7:'C7 My CozyKos Story'};
+const CATS={A:{slug:'hybrid-creative',name:'Hybrid Creative',old:'hybrid-stories'},B:{slug:'create-your-way',name:'Create Your Way',old:'creative-hunt'}};
+const JALUR={A:'A Hybrid Creative',B:'B Create Your Way'};
+const PREFIX={A:'HC',B:'CYW'};
 const toastEl=$('#toast');let toastT;
 const toast=m=>{toastEl.textContent=m;toastEl.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>toastEl.classList.remove('on'),2400)};
 async function copy(t){try{await navigator.clipboard.writeText(t);toast('Disalin: '+t)}catch(e){toast('Salin manual: '+t)}}
@@ -585,7 +585,7 @@ async function copy(t){try{await navigator.clipboard.writeText(t);toast('Disalin
 /* ---- Kontak ---- */
 const waNum=CONFIG.whatsapp.replace(/\D/g,'');
 const waBtn=$('#waBtn');
-if(waNum){waBtn.href='https://wa.me/'+waNum+'?text='+encodeURIComponent(CONFIG.waMessage);$('#waText').textContent='+'+waNum}
+if(waNum){waBtn.href='https://wa.me/'+waNum+'?text='+encodeURIComponent(CONFIG.waMessage);const loc=waNum.replace(/^62/,'0');$('#waText').textContent=loc.replace(/^(\d{4})(\d{4})(\d+)$/,'$1-$2-$3')}
 else{waBtn.removeAttribute('href');waBtn.setAttribute('aria-disabled','true');waBtn.addEventListener('click',e=>{e.preventDefault();toast('Nomor WhatsApp panitia segera diumumkan.')})}
 $('#igBtn').href='https://www.instagram.com/'+encodeURIComponent(CONFIG.instagram)+'/';
 $$('[data-ig]').forEach(el=>el.textContent='@'+CONFIG.instagram);
@@ -594,14 +594,12 @@ $('#tncName').textContent='syarat dan ketentuan ('+CONFIG.tncVersion+')';
 /* ---- Hitung mundur realtime ---- */
 const phases=[
   {at:T('openAt'),label:'Registrasi dibuka dalam',when:'1 Januari 2027, 00.00 WIB',mini:'Registrasi dibuka dalam'},
-  {at:T('regCloseAt'),label:'Registrasi sudah dibuka, ditutup dalam',when:'15 Februari 2027, 23.59 WIB',mini:'Registrasi ditutup dalam'},
-  {at:T('submitCloseAt'),label:'Final submission ditutup dalam',when:'17 Februari 2027, 23.59 WIB',mini:'Submission ditutup dalam'},
-  {at:T('announceAt'),label:'Pengumuman pemenang dalam',when:'23 Februari 2027',mini:'Pengumuman dalam'}
+  {at:T('eventEndAt'),label:'Event berakhir dalam',when:'17 Februari 2027, 23.59 WIB',mini:'Event berakhir dalam'}
 ];
 const pad=n=>String(n).padStart(2,'0');
 function tick(){
   const now=Date.now(), p=phases.find(x=>x.at>now);
-  let label='Pemenang sudah diumumkan', when='Terima kasih sudah ikut', tc='00:00:00:00', mini='Event selesai';
+  let label='Event telah berakhir', when='Terima kasih sudah ikut', tc='00:00:00:00', mini='Event telah berakhir';
   if(p){let s=Math.floor((p.at-now)/1000);const d=Math.floor(s/86400);s-=d*86400;const h=Math.floor(s/3600);s-=h*3600;const m=Math.floor(s/60);s-=m*60;
     tc=pad(d)+':'+pad(h)+':'+pad(m)+':'+pad(s);label=p.label;when=p.when;mini=p.mini+' '+tc}
   $$('[data-tc]').forEach(e=>e.textContent=tc);$$('[data-tc-label]').forEach(e=>e.textContent=label);
@@ -622,18 +620,19 @@ function renderDocs(){
   $('[data-guide-title]').textContent='Guidebook kategori '+cat+' '+CATS[cat].name;
 }
 
-/* ---- Routing tiga tampilan ---- */
+/* ---- Routing ---- */
 let testOn=false;try{testOn=sessionStorage.getItem('ckfUji')==='1'}catch(e){}
-const views={home:$('#v-home'),hub:$('#v-hub'),cat:$('#v-cat')};
+const views={home:$('#v-home'),hub:$('#v-hub'),cat:$('#v-cat'),final:$('#v-final')};
 function route(){
   const h=location.hash.slice(1);
   if(h==='uji'){testOn=true;try{sessionStorage.setItem('ckfUji','1')}catch(e){};location.hash='kategori';return}
   let v='home';
   if(h==='kategori') v='hub';
-  const c=Object.keys(CATS).find(k=>CATS[k].slug===h);
+  if(h==='final-submission'){v='final';renderFinState()}
+  const c=Object.keys(CATS).find(k=>CATS[k].slug===h||CATS[k].old===h);
   if(c){v='cat';setCat(c)}
   Object.entries(views).forEach(([k,el])=>el.hidden=k!==v);
-  document.title=v==='cat'?'Kategori '+c+' '+CATS[c].name+' | CozyKos Creative Fest 2027':'CozyKos Creative Fest 2027';
+  document.title=v==='cat'?'Kategori '+c+' '+CATS[c].name+' | CozyKos Creative Fest 2027':v==='final'?'Final Submission | CozyKos Creative Fest 2027':'CozyKos Creative Fest 2027';
   window.scrollTo(0,0);
 }
 function setCat(c){
@@ -642,38 +641,42 @@ function setCat(c){
   $$('#catTop [data-cat]').forEach(el=>el.hidden=el.dataset.cat!==c);
   $('#daftar').className='band alt '+c;
   $('#formTitle').textContent='Formulir pendaftaran kategori '+c;
-  $('#fs-sub').hidden=c!=='C';
-  $('#perfLabel').textContent=c==='C'
-    ?'Saya ingin ikut penghargaan Most Viral Content dan bersedia mengirim bukti Instagram Insights.'
-    :'Saya ingin ikut hadiah Favorit A & B (views organik terverifikasi) dan bersedia mengirim bukti views 48 jam.';
-  $('#k4t').textContent=c==='B'?'Jika menjadi finalis, saya bersedia menjalani verifikasi, tes kreatif, dan wawancara.':'Jika menjadi finalis, saya bersedia menjalani verifikasi.';
-  renderDocs();renderConditional();renderState();
+  renderDocs();renderState();
   $('#slate').hidden=true;$('#reg').hidden=false;$('#summary').textContent='';
 }
 window.addEventListener('hashchange',route);
 
-/* ---- Form ---- */
-const form=$('#reg'),send=$('#send'),stateEl=$('#state'),summary=$('#summary');
+/* ---- Helper form ---- */
 const isDemo=!CONFIG.endpoint;
+const val=id=>($('#'+id)?.value||'').trim(), checked=id=>!!$('#'+id)?.checked;
+function age(s){const b=new Date(s+'T00:00:00');if(isNaN(b))return-1;const n=new Date();let a=n.getFullYear()-b.getFullYear();const m=n.getMonth()-b.getMonth();if(m<0||(m===0&&n.getDate()<b.getDate()))a--;return a}
+const igOk=s=>/^[A-Za-z0-9._]{1,30}$/.test(s.replace(/^@/,''));
+const ttOk=s=>/^[A-Za-z0-9._]{2,24}$/.test(s.replace(/^@/,''));
+function normWa(s){let d=s.replace(/[^\d+]/g,'');if(d.startsWith('+'))d=d.slice(1);if(d.startsWith('0'))d='62'+d.slice(1);return d}
+function makeMsg(f){
+  const set=(k,t)=>{const m=f.querySelector('.msg[data-for="'+k+'"]');if(m)m.textContent=t;const el=$('#'+k);const w=el?.closest('.f')||$('#c-'+k);if(w)w.classList.toggle('bad',!!t);if(el&&el.tagName!=='DIV')el.setAttribute('aria-invalid',t?'true':'false')};
+  f.addEventListener('input',e=>{if(e.target.id)set(e.target.id,'')});
+  return set;
+}
+function showErrIn(box,lines){box.textContent='';const p=document.createElement('p');p.textContent=lines.length>1?'Ada '+lines.length+' isian yang perlu diperbaiki:':lines[0];box.appendChild(p);
+  if(lines.length>1){const ul=document.createElement('ul');lines.forEach(t=>{const li=document.createElement('li');li.textContent=t;ul.appendChild(li)});box.appendChild(ul)}box.focus()}
+async function post(data){const r=await fetch(CONFIG.endpoint,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(data)});return r.json()}
+const nowWib=()=>new Date().toLocaleString('id-ID',{dateStyle:'medium',timeStyle:'short',timeZone:'Asia/Jakarta'})+' WIB';
+
+/* ---- Form pendaftaran ---- */
+const form=$('#reg'),send=$('#send'),stateEl=$('#state'),summary=$('#summary');
+const setMsg=makeMsg(form);
 function regState(){const n=Date.now();if(testOn)return'test';if(n<T('openAt'))return'soon';if(n>T('regCloseAt'))return'closed';return'open'}
 function renderState(){
   const st=regState();stateEl.className='state st-'+st;stateEl.hidden=true;send.disabled=false;$('#sendNote').textContent='';
   if(isDemo){stateEl.hidden=false;stateEl.textContent='Mode demo: formulir belum tersambung ke Google Sheets, jadi data yang dikirim tidak disimpan ke mana pun.';return}
   if(st==='soon'){stateEl.hidden=false;stateEl.textContent='Formulir aktif mulai 1 Januari 2027 pukul 00.00 WIB.';send.disabled=true;$('#sendNote').textContent='Tombol kirim aktif saat registrasi dibuka.'}
-  else if(st==='closed'){stateEl.hidden=false;stateEl.textContent='Registrasi sudah ditutup pada 15 Februari 2027 pukul 23.59 WIB.';send.disabled=true}
+  else if(st==='closed'){stateEl.hidden=false;stateEl.textContent='Registrasi sudah ditutup pada 16 Februari 2027 pukul 23.59 WIB.';send.disabled=true}
   else if(st==='test'){stateEl.hidden=false;stateEl.textContent='Mode uji aktif. Entri tercatat dengan awalan TEST dan tidak dihitung sebagai pendaftar.'}
 }
-const val=id=>($('#'+id)?.value||'').trim(), checked=id=>!!$('#'+id)?.checked;
-const sub=()=>form.querySelector('input[name=sub]:checked')?.value||'';
-const jalur=()=>cat==='C'?sub():cat;
 const tipe=()=>form.querySelector('input[name=tipe]:checked')?.value||'Individu';
-function renderConditional(){
-  const j=jalur();
-  $$('[data-only]',form).forEach(el=>{const k=el.dataset.only;el.hidden=k==='C3'?j!=='C3':k!==cat});
-  if(cat==='C'&&!val('penghuni')&&val('nama')) $('#penghuni').value=val('nama');
-}
 form.addEventListener('change',e=>{
-  if(e.target.name==='sub'){renderConditional();clearMsg('sub')}
+  if(e.target.id==='k1'||e.target.id==='k2'){$('#c-'+e.target.id).classList.remove('bad');if(checked('k1')&&checked('k2'))form.querySelector('.msg[data-for=consent]').textContent=''}
   if(e.target.name==='tipe'){$('#team').hidden=tipe()!=='Tim';if(tipe()==='Tim'&&!$('#members').children.length)addMember()}
 });
 let mSeq=0;
@@ -685,89 +688,108 @@ function addMember(){
   box.appendChild(row);$('#addM').hidden=box.children.length>=3;
 }
 $('#addM').addEventListener('click',addMember);
-function age(s){const b=new Date(s+'T00:00:00');if(isNaN(b))return-1;const n=new Date();let a=n.getFullYear()-b.getFullYear();const m=n.getMonth()-b.getMonth();if(m<0||(m===0&&n.getDate()<b.getDate()))a--;return a}
-const igOk=s=>/^[A-Za-z0-9._]{1,30}$/.test(s.replace(/^@/,''));
-function normWa(s){let d=s.replace(/[^\d+]/g,'');if(d.startsWith('+'))d=d.slice(1);if(d.startsWith('0'))d='62'+d.slice(1);return d}
-function setMsg(k,t){
-  const m=form.querySelector('.msg[data-for="'+k+'"]');if(m)m.textContent=t;
-  const f=$('#'+k);const w=f?.closest('.f')||$('#c-'+k)||$('#f-'+k);if(w)w.classList.toggle('bad',!!t);
-  if(f&&f.tagName!=='DIV')f.setAttribute('aria-invalid',t?'true':'false');
-}
-function clearMsg(k){setMsg(k,'')}
-form.addEventListener('input',e=>{if(e.target.id)clearMsg(e.target.id)});
 function validate(){
   const errs=[],err=(k,t)=>{errs.push(t);setMsg(k,t)};
   $$('.msg',form).forEach(m=>m.textContent='');$$('.bad',form).forEach(b=>b.classList.remove('bad'));
-  const j=jalur();
-  if(cat==='C'&&!j)err('sub','Pilih salah satu subkategori.');
   if(val('nama').length<3)err('nama','Tulis nama lengkap.');
   const a=age(val('lahir'));
   if(!val('lahir'))err('lahir','Isi tanggal lahir.');else if(a<17)err('lahir','Peserta minimal berusia 17 tahun.');else if(a>100)err('lahir','Periksa lagi tanggal lahir.');
+  if(!val('statusP'))err('statusP','Pilih status kamu.');
   if(!igOk(val('ig')))err('ig','Tulis username Instagram tanpa spasi, contoh: namakamu.');
-  if(val('kota').length<3)err('kota','Tulis kota atau kabupaten domisili.');
+  if(val('tt')&&!ttOk(val('tt')))err('tt','Username TikTok hanya boleh berisi huruf, angka, titik, dan garis bawah.');
   if(!val('prov'))err('prov','Pilih provinsi domisili.');
-  else if(cat==='B'&&val('prov')!=='Jawa Timur')err('prov','Kategori B khusus domisili Jawa Timur. Kalau domisili kamu di luar Jawa Timur, kamu bisa ikut kategori A.');
-  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(val('email')))err('email','Tulis email yang aktif, contoh: nama@gmail.com.');
   if(!/^62\d{8,13}$/.test(normWa(val('wa'))))err('wa','Tulis nomor WhatsApp aktif, contoh: 081234567890.');
+  if(!val('sumber'))err('sumber','Pilih dari mana kamu tahu event ini.');
   if(tipe()==='Tim'){
     const ms=$$('#members .member');
     if(!ms.some(r=>r.querySelector('[data-m=nama]').value.trim().length>=3))err('members','Tambahkan minimal satu anggota, atau pilih Individu.');
     else if(ms.some(r=>{const v=r.querySelector('[data-m=ig]').value.trim();return v&&!igOk(v)}))err('members','Periksa username Instagram anggota.');
     if(!checked('timok'))err('timok','Centang persetujuan anggota tim.');
   }
-  if(cat==='B'&&!checked('jatim'))err('jatim','Centang pernyataan domisili Jawa Timur.');
-  if(cat==='C'){
-    if(!val('properti'))err('properti','Pilih properti CozyKos.');
-    if(val('penghuni').length<3)err('penghuni','Tulis nama penghuni yang terdaftar.');
-    if(!checked('tenant'))err('tenant','Centang pernyataan status penghuni.');
-    if(j==='C3'){if(val('kampus').length<3)err('kampus','Tulis nama kampus.');if(!checked('mhs'))err('mhs','Centang pernyataan mahasiswa aktif.')}
-  }
-  if(!val('sumber'))err('sumber','Pilih dari mana kamu tahu event ini.');
-  const miss=['k1','k2','k3','k4','k5'].filter(k=>!checked(k));
+  const miss=['k1','k2'].filter(k=>!checked(k));
   miss.forEach(k=>$('#c-'+k).classList.add('bad'));
-  if(miss.length){errs.push('Centang semua persetujuan wajib.');form.querySelector('.msg[data-for=consent]').textContent='Centang lima persetujuan wajib di atas.'}
+  if(miss.length){errs.push('Centang kedua persetujuan.');form.querySelector('.msg[data-for=consent]').textContent='Centang kedua persetujuan di atas.'}
   return errs;
 }
 function payload(){
-  const j=jalur(),isC=cat==='C',tim=tipe()==='Tim';
-  return {jalur:j,jalurNama:JALUR[j],kategori:cat,nama:val('nama'),tanggalLahir:val('lahir'),usia:age(val('lahir')),
-    instagram:val('ig').replace(/^@/,''),kota:val('kota'),provinsi:val('prov'),email:val('email').toLowerCase(),whatsapp:normWa(val('wa')),
-    tipe:tipe(),anggota:tim?$$('#members .member').map(r=>({nama:r.querySelector('[data-m=nama]').value.trim(),instagram:r.querySelector('[data-m=ig]').value.trim().replace(/^@/,'')})).filter(m=>m.nama):[],
-    anggotaSetuju:tim?checked('timok'):null,domisiliJatim:cat==='B'?checked('jatim'):null,
-    properti:isC?val('properti'):'',namaPenghuni:isC?val('penghuni'):'',tenantAktif:isC?checked('tenant'):null,
-    kampus:j==='C3'?val('kampus'):'',mahasiswaAktif:j==='C3'?checked('mhs'):null,
-    judul:val('judul'),ikutPerforma:checked('performa'),sumberInfo:val('sumber'),
-    persetujuan:{syarat:checked('k1'),orisinal:checked('k2'),periode:checked('k3'),verifikasi:checked('k4'),tnc:checked('k5')},
-    marketing:checked('mkt'),tncVersion:CONFIG.tncVersion,test:regState()==='test',website:val('website'),halaman:location.origin+location.pathname};
+  const tim=tipe()==='Tim';
+  return {action:'register',jalur:cat,kategori:cat,jalurNama:JALUR[cat],nama:val('nama'),tanggalLahir:val('lahir'),usia:age(val('lahir')),
+    statusPeserta:val('statusP'),instagram:val('ig').replace(/^@/,''),tiktok:val('tt').replace(/^@/,''),provinsi:val('prov'),whatsapp:normWa(val('wa')),
+    sumberInfo:val('sumber'),tipe:tipe(),
+    anggota:tim?$$('#members .member').map(r=>({nama:r.querySelector('[data-m=nama]').value.trim(),instagram:r.querySelector('[data-m=ig]').value.trim().replace(/^@/,'')})).filter(m=>m.nama):[],
+    anggotaSetuju:tim?checked('timok'):null,
+    persetujuan:{syarat:checked('k1'),tnc:checked('k2')},tncVersion:CONFIG.tncVersion,
+    test:regState()==='test',website:val('website'),halaman:location.origin+location.pathname};
 }
-function showErr(lines){summary.textContent='';const p=document.createElement('p');p.textContent=lines.length>1?'Ada '+lines.length+' isian yang perlu diperbaiki:':lines[0];summary.appendChild(p);
-  if(lines.length>1){const ul=document.createElement('ul');lines.forEach(t=>{const li=document.createElement('li');li.textContent=t;ul.appendChild(li)});summary.appendChild(ul)}summary.focus()}
 form.addEventListener('submit',async e=>{
   e.preventDefault();if(send.disabled)return;
-  const errs=validate();if(errs.length){showErr(errs);return}
+  const errs=validate();if(errs.length){showErrIn(summary,errs);return}
   summary.textContent='';const data=payload();send.disabled=true;const label=send.textContent;send.textContent='Mengirim...';
   try{
     let res;
-    if(isDemo){await new Promise(r=>setTimeout(r,600));res={ok:true,id:'CKF27-'+data.jalur+'-DEMO',demo:true}}
-    else{const r=await fetch(CONFIG.endpoint,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(data)});res=await r.json()}
-    if(!res.ok)showErr([res.message||'Pendaftaran belum tersimpan. Coba kirim lagi.']);else showSlate(res,data);
-  }catch(err){showErr(['Koneksi ke server gagal. Periksa internet kamu lalu kirim lagi. Kalau masih gagal, hubungi panitia lewat WhatsApp.'])}
+    if(isDemo){await new Promise(r=>setTimeout(r,600));res={ok:true,id:PREFIX[cat]+(100+Math.floor(Math.random()*900)),demo:true}}
+    else res=await post(data);
+    if(!res.ok)showErrIn(summary,[res.message||'Pendaftaran belum tersimpan. Coba kirim lagi.']);else showSlate(res,data);
+  }catch(err){showErrIn(summary,['Koneksi ke server gagal. Periksa internet kamu lalu kirim lagi. Kalau masih gagal, hubungi panitia lewat WhatsApp.'])}
   finally{send.textContent=label;renderState()}
 });
 function showSlate(res,data){
-  $('#sId').textContent=res.id;$('#sJalur').textContent=data.jalurNama;$('#sNama').textContent=data.nama;
-  $('#sTime').textContent=new Date().toLocaleString('id-ID',{dateStyle:'medium',timeStyle:'short',timeZone:'Asia/Jakarta'})+' WIB';
-  $('#sNote').textContent=res.demo?'Mode demo: ID ini contoh dan tidak tersimpan.':data.test?'Entri uji, tidak dihitung sebagai pendaftar.':'Konfirmasi juga dikirim ke '+data.email+'.';
-  $('#sVerif').textContent={A:'Panitia mengecek syarat umum',B:'Panitia mengecek domisili Jawa Timur',C:'ME atau MyCozyKos mengecek status penghuni'}[data.kategori]+', paling lama 2 hari kerja.';
+  $('#sId').textContent=res.id;$('#sJalur').textContent=data.jalurNama;$('#sNama').textContent=data.nama;$('#sTime').textContent=nowWib();
+  $('#sNote').textContent=res.demo?'Mode demo: kode ini hanya contoh dan tidak tersimpan.':data.test?'Entri uji, tidak dihitung sebagai pendaftar.':'';
+  try{localStorage.setItem('ckfLastCode',res.id)}catch(e){}
   form.hidden=true;const s=$('#slate');s.hidden=false;s.focus();s.scrollIntoView({block:'start'});
 }
 $('#copyId').addEventListener('click',()=>copy($('#sId').textContent));
 $('#again').addEventListener('click',()=>{
-  form.querySelectorAll('input[name=sub]').forEach(r=>r.checked=false);$('#judul').value='';['k2','performa'].forEach(id=>$('#'+id).checked=false);
-  renderConditional();$('#slate').hidden=true;form.hidden=false;
-  if(cat==='C'){$('#fs-sub').scrollIntoView({block:'start'});toast('Data diri tetap terisi. Pilih subkategori berikutnya.')}
-  else{location.hash='kategori';toast('Data diri tetap terisi. Pilih kategori lain.')}
+  ['k1','k2'].forEach(id=>$('#'+id).checked=false);
+  $('#slate').hidden=true;form.hidden=false;
+  location.hash='kategori';toast('Data diri tetap terisi. Pilih kategori lain.');
 });
+
+/* ---- Final Submission ---- */
+const fin=$('#fin'),fSend=$('#fSend'),fState=$('#fState'),fSummary=$('#fSummary');
+const setFMsg=makeMsg(fin);
+fin.addEventListener('change',e=>{if(e.target.id==='f1'||e.target.id==='f2'){$('#c-'+e.target.id).classList.remove('bad');if(checked('f1')&&checked('f2'))fin.querySelector('.msg[data-for=fconsent]').textContent=''}});
+function finState(){const n=Date.now();if(testOn)return'test';if(n<T('submitOpenAt'))return'soon';if(n>T('eventEndAt'))return'closed';return'open'}
+function renderFinState(){
+  const st=finState();fState.className='state st-'+st;fState.hidden=true;fSend.disabled=false;$('#fNote').textContent='';
+  try{const c=localStorage.getItem('ckfLastCode');if(c&&!val('fCode'))$('#fCode').value=c}catch(e){}
+  if(isDemo){fState.hidden=false;fState.textContent='Mode demo: form belum tersambung ke Google Sheets, jadi data yang dikirim tidak disimpan ke mana pun.';return}
+  if(st==='soon'){fState.hidden=false;fState.textContent='Final Submission dibuka mulai 5 Januari 2027 pukul 00.00 WIB.';fSend.disabled=true;$('#fNote').textContent='Tombol kirim aktif saat Final Submission dibuka.'}
+  else if(st==='closed'){fState.hidden=false;fState.textContent='Final Submission sudah ditutup pada 17 Februari 2027 pukul 23.59 WIB.';fSend.disabled=true}
+  else if(st==='test'){fState.hidden=false;fState.textContent='Mode uji aktif. Hanya kode entri uji (berawalan TEST) yang bisa dipakai.'}
+}
+const normCode=s=>s.toUpperCase().replace(/\s+/g,'');
+const codeOk=s=>/^(TEST-)?(HC|CYW)\d{3}$/.test(s);
+const reelOk=s=>/^https?:\/\/(www\.|m\.)?instagram\.com\/(reel|reels|p)\/[A-Za-z0-9_-]{5,}/i.test(s);
+fin.addEventListener('submit',async e=>{
+  e.preventDefault();if(fSend.disabled)return;
+  const errs=[],err=(k,t)=>{errs.push(t);setFMsg(k,t)};
+  $$('.msg',fin).forEach(m=>m.textContent='');$$('.bad',fin).forEach(b=>b.classList.remove('bad'));
+  const code=normCode(val('fCode'));
+  if(!codeOk(code))err('fCode','Tulis kode entri dengan benar, contoh: HC123 atau CYW123.');
+  if(!/^62\d{8,13}$/.test(normWa(val('fWa'))))err('fWa','Tulis nomor WhatsApp yang dipakai saat mendaftar.');
+  if(!reelOk(val('fLink')))err('fLink','Tempel link Instagram Reels, contoh: https://www.instagram.com/reel/AbC123xyz/');
+  const miss=['f1','f2'].filter(k=>!checked(k));miss.forEach(k=>$('#c-'+k).classList.add('bad'));
+  if(miss.length){errs.push('Centang kedua persetujuan.');fin.querySelector('.msg[data-for=fconsent]').textContent='Centang kedua persetujuan di atas.'}
+  if(errs.length){showErrIn(fSummary,errs);return}
+  fSummary.textContent='';
+  const data={action:'final',kode:code,whatsapp:normWa(val('fWa')),link:val('fLink'),aksesPublik:checked('f1'),versiDisetujui:checked('f2'),test:finState()==='test',website:val('fWebsite'),halaman:location.origin+location.pathname};
+  fSend.disabled=true;const label=fSend.textContent;fSend.textContent='Mengirim...';
+  try{
+    let res;
+    if(isDemo){await new Promise(r=>setTimeout(r,600));res={ok:true,id:code,demo:true}}
+    else res=await post(data);
+    if(!res.ok)showErrIn(fSummary,[res.message||'Final submission belum tersimpan. Coba kirim lagi.']);
+    else{
+      $('#fsId').textContent=res.id;$('#fsLink').textContent=data.link;
+      $('#fsNote').textContent=res.demo?'Mode demo: data ini tidak tersimpan.':(res.resubmit?'Link sebelumnya sudah diganti dengan link ini. ':'')+'Diterima '+nowWib()+'.';
+      fin.hidden=true;const s=$('#fSlate');s.hidden=false;s.focus();s.scrollIntoView({block:'start'});
+    }
+  }catch(err){showErrIn(fSummary,['Koneksi ke server gagal. Periksa internet kamu lalu kirim lagi. Kalau masih gagal, hubungi panitia lewat WhatsApp.'])}
+  finally{fSend.textContent=label;renderFinState()}
+});
+$('#fAgain').addEventListener('click',()=>{$('#fSlate').hidden=true;fin.hidden=false;['f1','f2'].forEach(id=>$('#'+id).checked=false);$('#fLink').value='';$('#fLink').focus()});
 
 route();
 }
