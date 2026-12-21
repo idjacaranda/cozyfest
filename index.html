@@ -172,7 +172,7 @@ p{margin:0}
 .docs .t{flex:1;display:flex;align-items:center;gap:14px}
 .docs b{display:block;font-size:16.5px}
 .docs .t span{font-size:14px;color:var(--soft)}
-@media(max-width:560px){.docs li{flex-wrap:wrap;gap:10px}.docs li>:last-child{margin-left:54px}}
+@media(max-width:560px){.docs li{flex-wrap:wrap;gap:10px}.docs .t{flex-basis:100%}.docs li>:last-child{margin-left:54px}}
 .soon{font-size:13px;font-weight:700;color:var(--soft);border:1.5px dashed var(--line);border-radius:999px;padding:9px 14px;white-space:nowrap;flex:none}
 
 /* form */
@@ -566,9 +566,14 @@ const CONFIG = {
   regCloseAt:    '2027-02-16T23:59:59+07:00',
   submitOpenAt:  '2027-01-05T00:00:00+07:00',   // Final Submission mulai dibuka
   eventEndAt:    '2027-02-17T23:59:59+07:00',   // akhir event & batas Final Submission
-  docs: {                          // isi dengan link https (Google Drive, dsb.). Kosong = "Segera tersedia".
-    guidebook: { A:'', B:'' },
-    tnc: '', factSheet: '', assetKit: ''
+  docs: {                          // file PDF di folder docs/ (langsung terunduh) atau link https. Kosong = "Segera tersedia".
+    guidebook: {
+      A: '/docs/Guidebook-Kategori-A-Hybrid-Creative.pdf',
+      B: '/docs/Guidebook-Kategori-B-Create-Your-Way.pdf'
+    },
+    tnc:       '/docs/Syarat-dan-Ketentuan-CozyKos-Creative-Fest-2027.pdf',
+    factSheet: '/docs/Project-Fact-CozyKos-Creative-Fest-2027.pdf',
+    assetKit:  'https://drive.google.com/drive/folders/170QuTGwpU_klKvKixb_PIZCJpA4pq0km?usp=sharing'
   }
 };
 /* ==================================================================== */
@@ -613,7 +618,10 @@ function renderDocs(){
   $$('[data-doc]').forEach(slot=>{
     const k=slot.dataset.doc;let url=CONFIG.docs[k];if(k==='guidebook') url=url[cat];
     const holder=document.createElement('span');holder.dataset.doc=k;holder.dataset.kind=slot.dataset.kind;
-    if(url&&/^https:\/\//.test(url)){const a=document.createElement('a');a.className='btn sm';a.href=url;a.target='_blank';a.rel='noopener';a.textContent=slot.dataset.kind==='unduh'?'Unduh':'Buka link';holder.appendChild(a)}
+    if(url&&/^(https:\/\/|\/docs\/)/.test(url)){const a=document.createElement('a');a.className='btn sm';a.href=url;
+      if(url.startsWith('/docs/')){a.download=url.split('/').pop();a.textContent='Unduh PDF'}
+      else{a.target='_blank';a.rel='noopener';a.textContent=slot.dataset.kind==='unduh'?'Unduh':'Buka link'}
+      holder.appendChild(a)}
     else{holder.className='soon';holder.textContent='Segera tersedia'}
     slot.replaceWith(holder);
   });
