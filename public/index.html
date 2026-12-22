@@ -72,6 +72,11 @@ p{margin:0}
   background:linear-gradient(150deg,rgba(255,255,255,.9),rgba(255,255,255,.22) 26%,rgba(255,255,255,.06) 52%,rgba(255,255,255,.2) 78%,rgba(255,255,255,.65));
   -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
 .panel{border-radius:28px;padding:clamp(20px,3.4vw,36px)}
+/* kilau yang mengikuti jari di layar sentuh */
+.glass::after,.state::after,.slate::after,.cbtn::after,.toast::after,.bar::after,.clock::after,.btn.sec::after{
+  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:1;opacity:0;transition:opacity .8s var(--ease);
+  background:radial-gradient(150px circle at var(--tx,50%) var(--ty,50%),rgba(255,255,255,.42),rgba(180,255,244,.2) 34%,rgba(126,244,226,.08) 55%,transparent 72%)}
+.touch-lit::after{opacity:1;transition-duration:.12s}
 
 /* ===== tombol ===== */
 .btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 24px;border-radius:999px;font:600 16.5px/1 var(--disp);letter-spacing:.01em;text-decoration:none;border:1.5px solid var(--line2);background:rgba(255,255,255,.08);color:var(--ink);cursor:pointer;
@@ -931,18 +936,42 @@ if(!reduce)requestAnimationFrame(frame);
 /* kilau kaca mengikuti pointer, dan kartu sedikit miring */
 const GLASS='.glass,.state,.slate,.cbtn,.bar,.clock,.btn.sec';
 const TILT='.cat,#prize';
+function tiltTo(t,x,y){const r=t.getBoundingClientRect(),px=Math.max(-.5,Math.min(.5,(x-r.left)/r.width-.5)),py=Math.max(-.5,Math.min(.5,(y-r.top)/r.height-.5)),k=t.id==='prize'?12:6;
+  t.style.setProperty('--ry',(px*k).toFixed(2)+'deg');t.style.setProperty('--rx',(-py*k).toFixed(2)+'deg')}
+function untilt(t){t.style.setProperty('--rx','0deg');t.style.setProperty('--ry','0deg')}
 if(fine&&!reduce){
   document.addEventListener('pointermove',e=>{
+    if(e.pointerType==='touch')return;
     const g=e.target.closest&&e.target.closest(GLASS);
     if(g){const r=g.getBoundingClientRect();g.style.setProperty('--mx',(e.clientX-r.left).toFixed(0)+'px');g.style.setProperty('--my',(e.clientY-r.top).toFixed(0)+'px')}
     const t=e.target.closest&&e.target.closest(TILT);
-    if(t){const r=t.getBoundingClientRect(),px=(e.clientX-r.left)/r.width-.5,py=(e.clientY-r.top)/r.height-.5,k=t.id==='prize'?12:6;
-      t.style.setProperty('--ry',(px*k).toFixed(2)+'deg');t.style.setProperty('--rx',(-py*k).toFixed(2)+'deg')}
+    if(t)tiltTo(t,e.clientX,e.clientY);
   },{passive:true});
   document.addEventListener('pointerout',e=>{
     const t=e.target.closest&&e.target.closest(TILT);
-    if(t&&!t.contains(e.relatedTarget)){t.style.setProperty('--rx','0deg');t.style.setProperty('--ry','0deg')}
+    if(t&&!t.contains(e.relatedTarget))untilt(t);
   });
+}
+
+/* layar sentuh: kilau kaca mengikuti jari, tiket hadiah ikut miring selama disentuh */
+if(!reduce){
+  let lit=null,tilted=null;
+  const spot=(el,x,y)=>{const r=el.getBoundingClientRect();el.style.setProperty('--tx',(x-r.left).toFixed(0)+'px');el.style.setProperty('--ty',(y-r.top).toFixed(0)+'px')};
+  document.addEventListener('touchstart',e=>{
+    const p=e.touches[0];if(!p||!e.target.closest)return;
+    const g=e.target.closest(GLASS);
+    if(g&&g.tagName!=='FORM'){if(lit&&lit!==g)lit.classList.remove('touch-lit');lit=g;spot(g,p.clientX,p.clientY);g.classList.add('touch-lit')}
+    const t=e.target.closest('#prize');
+    if(t){tilted=t;tiltTo(t,p.clientX,p.clientY)}
+  },{passive:true});
+  document.addEventListener('touchmove',e=>{
+    const p=e.touches[0];if(!p)return;
+    if(lit)spot(lit,p.clientX,p.clientY);
+    if(tilted)tiltTo(tilted,p.clientX,p.clientY);
+  },{passive:true});
+  const release=()=>{if(lit){lit.classList.remove('touch-lit');lit=null}if(tilted){untilt(tilted);tilted=null}};
+  document.addEventListener('touchend',release,{passive:true});
+  document.addEventListener('touchcancel',release,{passive:true});
 }
 
 /* gelombang cahaya setiap kali tombol disentuh atau diklik */
