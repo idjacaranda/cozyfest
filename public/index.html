@@ -19,6 +19,16 @@
 <link rel="preload" as="image" href="/assets/headline-2027.webp" fetchpriority="high">
 <link rel="preload" as="image" href="/assets/prize-ticket.webp">
 <script>document.documentElement.classList.add('js');setTimeout(function(){document.documentElement.classList.add('ready','settled')},4500)</script>
+<script>
+/* Sumber kunjungan: kalau link dibuka dari browser bawaan Instagram, Facebook, TikTok, atau LINE dan tidak membawa penanda utm, beri penanda supaya tidak tercatat sebagai kunjungan langsung di Google Analytics */
+(function(){try{var u=new URL(location.href),a=navigator.userAgent||'',s='';
+if(!u.searchParams.get('utm_source')){
+if(/Instagram/i.test(a))s='instagram';else if(/FBAN|FBAV|FB_IAB|FBIOS/i.test(a))s='facebook';else if(/musical_ly|BytedanceWebview|TikTok/i.test(a))s='tiktok';else if(/\bLine\//.test(a))s='line';
+if(s){u.searchParams.set('utm_source',s);u.searchParams.set('utm_medium','in-app');history.replaceState(history.state,'',u.toString())}}
+}catch(e){}})();
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-5MMSKTTZ72"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-5MMSKTTZ72',{send_page_view:false});</script>
 <style>
 /* TEMA: festival di padang rumput (halaman depan) lalu langit biru-teal bertekstur (halaman dalam).
    Palet diambil dari gambar tema dan logo: biru tua, biru, teal, aqua, aksen gold dan pink dari outline headline.
@@ -799,6 +809,19 @@ function renderDocs(){
 let routed=false;
 let testOn=false;try{testOn=sessionStorage.getItem('ckfUji')==='1'}catch(e){}
 const views={home:$('#v-home'),hub:$('#v-hub'),cat:$('#v-cat'),final:$('#v-final')};
+/* ---- Google Analytics: halaman dan aksi penting. Mode uji tidak dihitung. ---- */
+function track(name,params){try{if(!testOn&&typeof gtag==='function')gtag('event',name,params||{})}catch(e){}}
+const GA_PAGES={home:['/','Beranda'],hub:['/kategori','Pilih kategori'],final:['/final-submission','Final Submission']};
+function trackPage(v,c){const p=v==='cat'?['/'+CATS[c].slug,'Kategori '+c+' '+CATS[c].name]:GA_PAGES[v];track('page_view',{page_location:location.origin+p[0]+location.search,page_title:p[1]+' | CozyKos Creative Fest 2027'})}
+document.addEventListener('click',e=>{
+  const a=e.target.closest&&e.target.closest('a');if(!a)return;
+  const href=a.getAttribute('href')||'';
+  const lokasi=a.closest('footer')?'footer':a.closest('#v-cat')?'halaman kategori':a.closest('#v-final')?'final submission':a.closest('#v-hub')?'pilih kategori':'beranda';
+  if(/(^|\/\/)wa\.me\//.test(a.href))track('klik_whatsapp',{lokasi});
+  else if(/instagram\.com\/cozyfest/i.test(a.href))track('klik_instagram',{lokasi});
+  else if(a.matches('[data-go]'))track(href==='#kategori'?'klik_daftar_sekarang':'klik_final_submission',{lokasi:'beranda'});
+  else if(a.closest('.cat .go'))track('pilih_kategori',{kategori:a.closest('.cat').classList.contains('A')?'A':'B'});
+},true);
 function route(){
   const h=location.hash.slice(1);
   if(h==='uji'){testOn=true;try{sessionStorage.setItem('ckfUji','1')}catch(e){};location.hash='kategori';return}
@@ -810,6 +833,7 @@ function route(){
   Object.entries(views).forEach(([k,el])=>{const was=el.hidden;el.hidden=k!==v;if(k===v&&was&&routed){el.classList.remove('vin');void el.offsetWidth;el.classList.add('vin')}});
   routed=true;
   document.title=v==='cat'?'Kategori '+c+' '+CATS[c].name+' | CozyKos Creative Fest 2027':v==='final'?'Final Submission | CozyKos Creative Fest 2027':'CozyKos Creative Fest 2027';
+  trackPage(v,c);
   window.scrollTo(0,0);
 }
 function setCat(c){
@@ -898,6 +922,8 @@ function payload(){
     persetujuan:{syarat:checked('k1'),tnc:checked('k2')},tncVersion:CONFIG.tncVersion,
     test:regState()==='test',website:val('website'),halaman:location.origin+location.pathname};
 }
+const startedForm={};
+form.addEventListener('input',()=>{if(!startedForm[cat]){startedForm[cat]=1;track('mulai_isi_form',{kategori:cat})}});
 form.addEventListener('submit',async e=>{
   e.preventDefault();if(send.disabled)return;
   const errs=validate();if(errs.length){showErrIn(summary,errs);return}
@@ -914,6 +940,7 @@ function showSlate(res,data){
   $('#sId').textContent=res.id;$('#sJalur').textContent=data.jalurNama;$('#sNama').textContent=data.nama;$('#sTime').textContent=nowWib();
   $('#sNote').textContent=res.demo?'Mode demo: kode ini hanya contoh dan tidak tersimpan.':data.test?'Entri uji, tidak dihitung sebagai pendaftar.':'';
   try{localStorage.setItem('ckfLastCode',res.id)}catch(e){}
+  if(!res.demo&&!data.test)track('daftar_berhasil',{kategori:cat,tipe:data.tipe});
   form.hidden=true;const s=$('#slate');s.hidden=false;s.focus();s.scrollIntoView({block:'start'});
 }
 $('#copyId').addEventListener('click',()=>copy($('#sId').textContent));
@@ -939,6 +966,8 @@ function renderFinState(){
 const normCode=s=>s.toUpperCase().replace(/\s+/g,'');
 const codeOk=s=>/^(TEST-)?(HC|CYW)\d{3}$/.test(s);
 const reelOk=s=>/^https?:\/\/(www\.|m\.)?instagram\.com\/(reel|reels|p)\/[A-Za-z0-9_-]{5,}/i.test(s);
+let startedFin=false;
+fin.addEventListener('input',()=>{if(!startedFin){startedFin=true;track('mulai_final_submission')}});
 fin.addEventListener('submit',async e=>{
   e.preventDefault();if(fSend.disabled)return;
   const errs=[],err=(k,t)=>{errs.push(t);setFMsg(k,t)};
@@ -962,6 +991,7 @@ fin.addEventListener('submit',async e=>{
       $('#fsId').textContent=res.id;$('#fsLink').textContent=data.link;
       $('#fsNote').textContent=res.demo?'Mode demo: data ini tidak tersimpan.':(res.resubmit?'Link sebelumnya sudah diganti dengan link ini. ':'')+'Diterima '+nowWib()+'.';
       fin.hidden=true;const s=$('#fSlate');s.hidden=false;s.focus();s.scrollIntoView({block:'start'});
+      if(!res.demo&&!data.test)track('final_berhasil',{kategori:/^(TEST-)?HC/.test(res.id)?'A':'B',kirim_ulang:res.resubmit?'ya':'tidak'});
     }
   }catch(err){showErrIn(fSummary,['Koneksi ke server gagal. Periksa internet kamu lalu kirim lagi. Kalau masih gagal, hubungi panitia lewat WhatsApp.'])}
   finally{fSend.textContent=label;renderFinState()}
