@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CozyKos Creative Fest 2027</title>
-<meta name="description" content="Kompetisi video vertikal CozyKos Creative Fest 2027. Total hadiah Rp18.000.000, pendaftaran gratis mulai 1 Januari 2027.">
+<meta name="description" content="Kompetisi video vertikal CozyKos Creative Fest 2027. Total hadiah Rp18.000.000, pendaftaran gratis mulai 28 Desember 2026.">
 <meta property="og:title" content="CozyKos Creative Fest 2027">
 <meta property="og:description" content="It's Your Time to Shine! Kompetisi video vertikal dari CozyKos.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -450,7 +450,7 @@ footer p{font-size:14.5px;color:var(--soft);margin-top:4px;max-width:52ch}
             <div class="tile"><b data-u="s">00</b><span>detik</span></div>
           </div>
           <p class="sr" data-tc>00:00:00:00</p>
-          <p class="when" data-tc-when>1 Januari 2027, 00.00 WIB</p>
+          <p class="when" data-tc-when>28 Desember 2026, 01.00 WIB</p>
         </div>
         <div class="cta-col" data-in style="--i:4"><a class="btn glow" href="#kategori" data-go>Daftar Sekarang</a><a class="btn sec" href="#final-submission" data-go>Final Submission</a></div>
         <div class="byline" data-in style="--i:5"><img src="/assets/logo-cozyfest.webp" width="600" height="409" alt="Cozy Fest"><span><small>by</small>Cozykos.id</span></div>
@@ -517,7 +517,7 @@ footer p{font-size:14.5px;color:var(--soft);margin-top:4px;max-width:52ch}
     <div class="wrap">
       <h2 data-reveal>Jadwal</h2>
       <div class="panel glass flow" data-reveal><ol class="tl">
-        <li class="key"><time>1 Jan 2027<small>00.00 WIB</small></time><span>Registrasi dibuka</span></li>
+        <li class="key"><time>28 Des 2026<small>01.00 WIB</small></time><span>Registrasi dibuka</span></li>
         <li><time>5 Jan<small>sampai 17 Feb</small></time><span>Periode upload resmi Instagram Reels</span></li>
         <li><time>16 Feb<small>23.59 WIB</small></time><span>Registrasi ditutup</span></li>
         <li class="key"><time>17 Feb<small>23.59 WIB</small></time><span>Final submission ditutup</span></li>
@@ -738,7 +738,7 @@ const CONFIG = {
   waMessage: 'Halo panitia CozyKos Creative Fest 2027, saya mau bertanya tentang ',
   instagram: 'cozyfest.id',        // tanpa @
   tncVersion: 'T&C v1.0',
-  openAt:        '2027-01-01T00:00:00+07:00',
+  openAt:        '2026-12-28T01:00:00+07:00',
   regCloseAt:    '2027-02-16T23:59:59+07:00',
   submitOpenAt:  '2027-01-05T00:00:00+07:00',   // Final Submission mulai dibuka
   eventEndAt:    '2027-02-17T23:59:59+07:00',   // akhir event & batas Final Submission
@@ -774,7 +774,7 @@ $('#tncName').textContent='syarat dan ketentuan ('+CONFIG.tncVersion+')';
 
 /* ---- Hitung mundur realtime ---- */
 const phases=[
-  {at:T('openAt'),label:'Registrasi dibuka dalam',when:'1 Januari 2027, 00.00 WIB',mini:'Registrasi dibuka dalam'},
+  {at:T('openAt'),label:'Registrasi dibuka dalam',when:'28 Desember 2026, 01.00 WIB',mini:'Registrasi dibuka dalam'},
   {at:T('eventEndAt'),label:'Event berakhir dalam',when:'17 Februari 2027, 23.59 WIB',mini:'Event berakhir dalam'}
 ];
 const pad=n=>String(n).padStart(2,'0');
@@ -786,7 +786,12 @@ function tick(){
   $$('[data-tc]').forEach(e=>e.textContent=tc);$$('[data-tc-label]').forEach(e=>e.textContent=label);
   const parts=tc.split(':');['d','h','m','s'].forEach((u,i)=>$$('[data-u="'+u+'"]').forEach(b=>{if(b.textContent!==parts[i]){b.textContent=parts[i];b.classList.remove('tick');void b.offsetWidth;b.classList.add('tick')}}));
   $$('[data-tc-when]').forEach(e=>e.textContent=when);$$('[data-tc-mini]').forEach(e=>e.textContent=mini);
+  /* saat jam buka atau tutup terlewati, form yang sedang terbuka ikut aktif atau terkunci tanpa perlu refresh */
+  const gate=['openAt','regCloseAt','submitOpenAt','eventEndAt'].map(k=>now>=T(k)?1:0).join('');
+  if(lastGate!==null&&gate!==lastGate){try{if(!views.cat.hidden)renderState();if(!views.final.hidden)renderFinState()}catch(e){}}
+  lastGate=gate;
 }
+let lastGate=null;
 tick();setInterval(tick,1000);
 
 /* ---- Pusat peserta ---- */
@@ -871,7 +876,7 @@ function regState(){const n=Date.now();if(testOn)return'test';if(n<T('openAt'))r
 function renderState(){
   const st=regState();stateEl.className='state st-'+st;stateEl.hidden=true;send.disabled=false;$('#sendNote').textContent='';
   if(isDemo){stateEl.hidden=false;stateEl.textContent='Mode demo: formulir belum tersambung ke Google Sheets, jadi data yang dikirim tidak disimpan ke mana pun.';return}
-  if(st==='soon'){stateEl.hidden=false;stateEl.textContent='Formulir aktif mulai 1 Januari 2027 pukul 00.00 WIB.';send.disabled=true;$('#sendNote').textContent='Tombol kirim aktif saat registrasi dibuka.'}
+  if(st==='soon'){stateEl.hidden=false;stateEl.textContent='Formulir aktif mulai 28 Desember 2026 pukul 01.00 WIB.';send.disabled=true;$('#sendNote').textContent='Tombol kirim aktif saat registrasi dibuka.'}
   else if(st==='closed'){stateEl.hidden=false;stateEl.textContent='Registrasi sudah ditutup pada 16 Februari 2027 pukul 23.59 WIB.';send.disabled=true}
   else if(st==='test'){stateEl.hidden=false;stateEl.textContent='Mode uji aktif. Entri tercatat dengan awalan TEST dan tidak dihitung sebagai pendaftar.'}
 }

@@ -26,7 +26,7 @@
  */
 
 const CFG = {
-  OPEN_AT:         new Date('2027-01-01T00:00:00+07:00'),   // registrasi dibuka
+  OPEN_AT:         new Date('2026-12-28T01:00:00+07:00'),   // registrasi dibuka
   CLOSE_AT:        new Date('2027-02-16T23:59:59+07:00'),   // registrasi ditutup
   SUBMIT_OPEN_AT:  new Date('2027-01-05T00:00:00+07:00'),   // Final Submission dibuka
   SUBMIT_CLOSE_AT: new Date('2027-02-17T23:59:59+07:00'),   // Final Submission ditutup
@@ -110,7 +110,7 @@ function register_(raw) {
   const d = parseRegister_(raw);
   const isTest = d.test && CFG.ALLOW_TEST;
   const now = new Date();
-  if (!isTest && now < CFG.OPEN_AT) return fail_('CLOSED', 'Registrasi belum dibuka. Pendaftaran mulai 1 Januari 2027 pukul 00.00 WIB.');
+  if (!isTest && now < CFG.OPEN_AT) return fail_('CLOSED', 'Registrasi belum dibuka. Pendaftaran mulai 28 Desember 2026 pukul 01.00 WIB.');
   if (!isTest && now > CFG.CLOSE_AT) return fail_('CLOSED', 'Registrasi sudah ditutup pada 16 Februari 2027 pukul 23.59 WIB.');
 
   const errors = validateRegister_(d);
