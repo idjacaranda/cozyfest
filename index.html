@@ -518,7 +518,7 @@ footer p{font-size:14.5px;color:var(--soft);margin-top:4px;max-width:52ch}
       <h2 data-reveal>Jadwal</h2>
       <div class="panel glass flow" data-reveal><ol class="tl">
         <li class="key"><time>28 Des 2026<small>01.00 WIB</small></time><span>Registrasi dibuka</span></li>
-        <li><time>5 Jan<small>sampai 17 Feb</small></time><span>Periode upload resmi Instagram Reels</span></li>
+        <li><time>1 Jan<small>sampai 17 Feb</small></time><span>Periode upload resmi Instagram Reels dan Final Submission</span></li>
         <li><time>16 Feb<small>23.59 WIB</small></time><span>Registrasi ditutup</span></li>
         <li class="key"><time>17 Feb<small>23.59 WIB</small></time><span>Final submission ditutup</span></li>
         <li class="key"><time>23–25 Feb</time><span>Pengumuman pemenang</span></li>
@@ -740,7 +740,7 @@ const CONFIG = {
   tncVersion: 'T&C v1.0',
   openAt:        '2026-12-28T01:00:00+07:00',
   regCloseAt:    '2027-02-16T23:59:59+07:00',
-  submitOpenAt:  '2027-01-05T00:00:00+07:00',   // Final Submission mulai dibuka
+  submitOpenAt:  '2027-01-01T00:00:00+07:00',   // Final Submission mulai dibuka
   eventEndAt:    '2027-02-17T23:59:59+07:00',   // akhir event & batas Final Submission
   docs: {                          // file PDF di folder docs/ (langsung terunduh) atau link https. Kosong = "Segera tersedia".
     guidebook: {
@@ -964,7 +964,7 @@ function renderFinState(){
   const st=finState();fState.className='state st-'+st;fState.hidden=true;fSend.disabled=false;$('#fNote').textContent='';
   try{const c=localStorage.getItem('ckfLastCode');if(c&&!val('fCode'))$('#fCode').value=c}catch(e){}
   if(isDemo){fState.hidden=false;fState.textContent='Mode demo: form belum tersambung ke Google Sheets, jadi data yang dikirim tidak disimpan ke mana pun.';return}
-  if(st==='soon'){fState.hidden=false;fState.textContent='Final Submission dibuka mulai 5 Januari 2027 pukul 00.00 WIB.';fSend.disabled=true;$('#fNote').textContent='Tombol kirim aktif saat Final Submission dibuka.'}
+  if(st==='soon'){fState.hidden=false;fState.textContent='Final Submission dibuka mulai 1 Januari 2027 pukul 00.00 WIB.';fSend.disabled=true;$('#fNote').textContent='Tombol kirim aktif saat Final Submission dibuka.'}
   else if(st==='closed'){fState.hidden=false;fState.textContent='Final Submission sudah ditutup pada 17 Februari 2027 pukul 23.59 WIB.';fSend.disabled=true}
   else if(st==='test'){fState.hidden=false;fState.textContent='Mode uji aktif. Hanya kode entri uji (berawalan TEST) yang bisa dipakai.'}
 }

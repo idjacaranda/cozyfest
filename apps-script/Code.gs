@@ -28,7 +28,7 @@
 const CFG = {
   OPEN_AT:         new Date('2026-12-28T01:00:00+07:00'),   // registrasi dibuka
   CLOSE_AT:        new Date('2027-02-16T23:59:59+07:00'),   // registrasi ditutup
-  SUBMIT_OPEN_AT:  new Date('2027-01-05T00:00:00+07:00'),   // Final Submission dibuka
+  SUBMIT_OPEN_AT:  new Date('2027-01-01T00:00:00+07:00'),   // Final Submission dibuka
   SUBMIT_CLOSE_AT: new Date('2027-02-17T23:59:59+07:00'),   // Final Submission ditutup
   ALLOW_TEST: true,            // ubah ke false sebelum launching
   MIN_AGE: 17,
@@ -236,7 +236,7 @@ function final_(raw) {
   const link = clean_(raw.link, 300);
   const isTest = raw.test === true && CFG.ALLOW_TEST;
   const now = new Date();
-  if (!isTest && now < CFG.SUBMIT_OPEN_AT) return fail_('CLOSED', 'Final Submission dibuka mulai 5 Januari 2027 pukul 00.00 WIB.');
+  if (!isTest && now < CFG.SUBMIT_OPEN_AT) return fail_('CLOSED', 'Final Submission dibuka mulai 1 Januari 2027 pukul 00.00 WIB.');
   if (!isTest && now > CFG.SUBMIT_CLOSE_AT) return fail_('CLOSED', 'Final Submission sudah ditutup pada 17 Februari 2027 pukul 23.59 WIB.');
 
   const m = /^(TEST-)?(HC|CYW)(\d{3})$/.exec(code);
